@@ -26,19 +26,19 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | Website icons | Optional site logos, off by default, fetched directly over HTTPS | ✅ | ❌ | ❌ planned (post-quantum TLS) |
 | Entries | Copy with auto-clearing clipboard | ✅ | ✅ | ✅ |
 | | Reveal with colour-coded characters | ✅ | ✅ | 🟡 colour-coded only in the generator |
-| | Strength meter | ✅ | ✅ | 🟡 only in the generator |
+| | Strength meter | ✅ | ✅ | 🟡 only in the generator and for master passwords |
 | | Protected custom fields, notes | ✅ | ✅ | ✅ |
 | | Tags | ✅ | ✅ | 🟡 edited, not shown in details |
 | | Expiry | ✅ | ✅ | 🟡 shown, not edited |
 | | Attachments (preview, share/save, add, remove) | ✅ Quick Look | ✅ open, share, save | ✅ open in its app, save to…; no preview |
-| | Full history with restore | ✅ | ✅ | 🟡 kept by the engine, not shown |
+| | Full history with restore | ✅ | ✅ | ✅ |
 | One-time passwords | TOTP (SHA-1/256/512), HOTP, Steam; live countdown | ✅ | ✅ | ✅ |
 | | Set up by QR, `otpauth://` link or by hand | ✅ camera | ✅ camera, picture | ✅ picture (screenshot), link, by hand |
 | | Reads KeePassXC, KeePass 2.47+, legacy KeePassXC, KeeOtp formats | ✅ | ✅ (engine) | ✅ (engine) |
 | Editing | Create, edit, delete entries and groups; Recycle Bin | ✅ | ✅ | ✅ |
 | | Group notes and "Include in search" | ✅ | ✅ | ❌ |
-| | Duplicate entries | ✅ | ✅ | ❌ |
-| | Move entries and groups | ✅ | ✅ | ❌ |
+| | Duplicate entries | ✅ | ✅ | ✅ |
+| | Move entries and groups | ✅ | ✅ | ✅ |
 | | 69 standard icons, custom icons from pictures | ✅ | ✅ | ✅ |
 | Payment cards | New card, scan number/holder/expiry, brand, Luhn, KeePassDX template | ✅ | 🟡 no scanning (owner's choice); photos of the front and back can be kept | ❌ |
 | Secure notes | New note, Notes folder behaviour | ✅ | ✅ | ❌ |
