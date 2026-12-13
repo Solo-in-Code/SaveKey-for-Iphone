@@ -315,6 +315,7 @@
 "Saved in “%@”" = "Saved in “%@”";
 "SaveKey" = "SaveKey";
 "SaveKey AutoFill is on" = "SaveKey AutoFill is on";
+"SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@" = "SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@";
 "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty." = "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty.";
 "SaveKey now follows “%@” in “%@”" = "SaveKey now follows “%@” in “%@”";
 "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps." = "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps.";
@@ -365,6 +366,8 @@
 "The database header is invalid: %@." = "The database header is invalid: %@.";
 "The database is corrupted: %@." = "The database is corrupted: %@.";
 "The file could not be accessed. Try opening it again from Files." = "The file could not be accessed. Try opening it again from Files.";
+"The file didn’t read back as written, so SaveKey put the previous version back." = "The file didn’t read back as written, so SaveKey put the previous version back.";
+"The file didn’t read back as written." = "The file didn’t read back as written.";
 "The file was changed by another app or device, but SaveKey couldn’t read the new version: %@" = "The file was changed by another app or device, but SaveKey couldn’t read the new version: %@";
 "The file was replaced by a new copy" = "The file was replaced by a new copy";
 "The file was saved elsewhere with a different password or key file. Lock the database and unlock it with the new one to see the latest version." = "The file was saved elsewhere with a different password or key file. Lock the database and unlock it with the new one to see the latest version.";

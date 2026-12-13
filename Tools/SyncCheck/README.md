@@ -9,7 +9,9 @@ Runs SaveKey's file-sync code — `Shared/DatabaseSession.swift`, `Shared/Databa
 - the warning when a one-way copy keeps overwriting the iPhone's changes;
 - conflict copies (rclone bisync, Syncthing) and iCloud conflict versions;
 - a new password elsewhere, a half-uploaded file, a change whose date and size look unchanged;
-- read-only databases mirroring the file, and editors pausing the merge.
+- read-only databases mirroring the file, and editors pausing the merge;
+- the backup kept before each save (also before an overwrite), putting the previous version back when
+  a file doesn't read back as written, and deleting the backup when a database is removed.
 
 ```
 Tools/SyncCheck/run.sh
