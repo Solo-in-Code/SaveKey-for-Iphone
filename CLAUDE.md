@@ -68,6 +68,8 @@ to the one that asked (for example an engine change for Desktop is an issue in S
 - **Code rules** are in `CONTRIBUTING.md`: the engine stays free of UIKit and SwiftUI (it builds and
   tests on Linux), Swift 5 language mode, iOS 16 or later, every on-screen text translatable and in
   a table, an SPDX header in new files, no network calls besides the opt-in website icons.
+- **Decided:** removing a database from the list also deletes its backup copy (no hidden copies left
+  behind). Reconsider only if SaveKey gets a way to restore the copy; then warn before removing.
 - **The owner** builds with Xcode 27 and a free Apple account (`SaveKey-Free.xcodeproj`) and tries
   changes on an iPhone with iOS 27; `SaveKey.xcodeproj` (AutoFill) has only been built for the
   simulator. Only one of the two projects can be open at a time: the local package can't be open in
