@@ -315,6 +315,7 @@
 "Saved in “%@”" = "Destino: “%@”";
 "SaveKey" = "SaveKey";
 "SaveKey AutoFill is on" = "O preenchimento automático do SaveKey está ativado";
+"SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@" = "O SaveKey não conseguiu manter uma cópia da versão anterior, por isso nada foi guardado: %@";
 "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty." = "O SaveKey é software livre: pode redistribuí-lo e modificá-lo nos termos da GNU Affero General Public License, versão 3 ou (à sua escolha) qualquer versão posterior. É fornecido sem qualquer garantia.";
 "SaveKey now follows “%@” in “%@”" = "O SaveKey passa a seguir “%1$@” em “%2$@”";
 "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps." = "O SaveKey lê e grava bases de dados KeePass padrão (KDBX 3.1 e 4.x), compatíveis com KeePass, KeePassXC, KeePassDX e outras apps KeePass.";
@@ -365,6 +366,8 @@
 "The database header is invalid: %@." = "O cabeçalho da base de dados é inválido: %@.";
 "The database is corrupted: %@." = "A base de dados está danificada: %@.";
 "The file could not be accessed. Try opening it again from Files." = "Não foi possível aceder ao ficheiro. Tente abri-lo novamente a partir da app Ficheiros.";
+"The file didn’t read back as written, so SaveKey put the previous version back." = "O ficheiro não foi lido tal como foi escrito, por isso o SaveKey repôs a versão anterior.";
+"The file didn’t read back as written." = "O ficheiro não foi lido tal como foi escrito.";
 "The file was changed by another app or device, but SaveKey couldn’t read the new version: %@" = "O ficheiro foi alterado por outra app ou dispositivo, mas o SaveKey não conseguiu ler a nova versão: %@";
 "The file was replaced by a new copy" = "O ficheiro foi substituído por uma nova cópia";
 "The file was saved elsewhere with a different password or key file. Lock the database and unlock it with the new one to see the latest version." = "O ficheiro foi guardado noutro local com outra palavra-passe ou outro ficheiro de chave. Bloqueie a base de dados e desbloqueie-a com a nova chave para ver a versão mais recente.";

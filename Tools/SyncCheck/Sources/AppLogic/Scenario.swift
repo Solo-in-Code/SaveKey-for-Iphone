@@ -42,6 +42,7 @@ struct Scenario {
         let folder = base.appendingPathComponent("KeePass", isDirectory: true)
         try fm.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: base) }
+        DatabaseBackups.folder = base.appendingPathComponent("Backups", isDirectory: true)
         let fileURL = folder.appendingPathComponent("Passwords.kdbx")
         let key = try CompositeKey(password: "pw", keyFileData: nil)
         let settings = DatabaseSettings(kdf: .aes(rounds: 10, seed: Data(repeating: 3, count: 32)))
@@ -111,6 +112,7 @@ struct Scenario {
         remote = try KDBX.open(Data(contentsOf: fileURL), key: key)
         edit(remote.entry(uuid: bank.uuid)!, at: 210) { $0.password = "new pin" }
         try replaceFile(fileURL, with: try KDBX.save(remote, key: key), modified: at(210))
+        let beforeSave = try Data(contentsOf: fileURL)
         session.commit()
         await waitForSave(session)
         var onDisk = try KDBX.open(Data(contentsOf: fileURL), key: key)
@@ -118,6 +120,7 @@ struct Scenario {
         check(onDisk.entry(uuid: bank.uuid)?.password == "new pin", "the change made elsewhere is kept when saving")
         check(session.database.entry(uuid: bank.uuid)?.password == "new pin", "and shown here")
         check(!session.hasUnsavedChanges && session.conflict == nil && session.saveError == nil, "saved without a conflict")
+        check((try? Data(contentsOf: DatabaseBackups.url(for: ref.id))) == beforeSave, "the version it replaced is kept as the backup")
 
         print("A one-way copy keeps overwriting")
         let old = try KDBX.save(remote, key: key) // the computer's version, without "alex@home"
@@ -175,8 +178,10 @@ struct Scenario {
         await waitForSave(session)
         check(session.conflict == .differentKey, "saving over it needs a decision")
         session.conflict = nil
+        let otherVersion = try Data(contentsOf: fileURL)
         await session.save(force: true)
         check((try? KDBX.open(Data(contentsOf: fileURL), key: key))?.entry(uuid: mail.uuid) != nil, "Overwrite writes this version")
+        check((try? Data(contentsOf: DatabaseBackups.url(for: ref.id))) == otherVersion, "and keeps the overwritten version as the backup")
 
         print("Read-only sessions mirror the file")
         let viewer = try await DatabaseSession.open(reference: library.reference(id: ref.id)!, key: key, readOnly: true)
@@ -261,6 +266,28 @@ struct Scenario {
         await s2.useFolder(folder2)
         check(!s2.needsFolder && s2.file.followsFolder, "choosing the folder follows the file by name")
         check(s2.database.entry(uuid: mail.uuid)?.password == "replaced", "and brings in the new version")
+
+        print("Saving safely")
+        let probe = base.appendingPathComponent("probe.kdbx")
+        let previousVersion = Data("the previous version".utf8)
+        try Data("damaged".utf8).write(to: probe)
+        do {
+            try FileAccess.checkWritten(Data("what was written".utf8), at: probe, previous: previousVersion)
+            check(false, "a file that doesn't read back as written is reported")
+        } catch FileWriteError.notVerified(restored: let restored) {
+            check(restored, "a file that doesn't read back as written is reported")
+            check(try Data(contentsOf: probe) == previousVersion, "and the previous version is put back")
+        }
+        try FileAccess.checkWritten(previousVersion, at: probe, previous: Data("older".utf8))
+        check(try Data(contentsOf: probe) == previousVersion, "a file that reads back as written is left alone")
+        check(FileWriteError.notVerified(restored: true).errorDescription
+              == "The file didn’t read back as written, so SaveKey put the previous version back.", "the message says so, as on Android")
+
+        print("Removing a database")
+        let backupURL = DatabaseBackups.url(for: ref.id)
+        check(fm.fileExists(atPath: backupURL.path), "the database has a backup")
+        library.remove(library.reference(id: ref.id)!)
+        check(!fm.fileExists(atPath: backupURL.path), "removing it from the list deletes its backup")
 
         print(Report.failures == 0 ? "\nAll checks passed" : "\n\(Report.failures) check(s) failed")
         if Report.failures > 0 { exit(1) }

@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Last updated: 26 November 2026*
+*Last updated: 13 December 2026*
 
 SaveKey is a password manager for iPhone that works with KeePass databases.
 
@@ -21,6 +21,10 @@ storage or sync service you choose, under that service's own privacy policy.
 ## What stays on your iPhone
 
 - The list of databases you have opened (as references to the files) and your settings.
+- For each database in the list: a copy of the version SaveKey last replaced when saving, still
+  encrypted with your master password, so a failed save can be undone. It is kept in SaveKey's own
+  storage, is not included in iCloud or computer backups, and is deleted when you remove the
+  database from the list.
 - If you turn on Face ID or Touch ID unlock: the key to that database, kept in the iPhone's
   Keychain. It can only be used after Face ID or Touch ID, and it is never included in backups or
   synced to other devices.

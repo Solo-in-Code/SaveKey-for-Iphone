@@ -221,10 +221,14 @@ final class DatabaseSession: ObservableObject, Identifiable {
         let db = database
         let key = self.key
         let file = self.file
+        let id = reference.id
         do {
             let (state, hash) = try await Task.detached(priority: .userInitiated) { () throws -> (FileState, Data) in
                 let data = try KDBX.save(db, key: key)
-                let written = try FileAccess.write(data, to: file)
+                // The version on disk is kept as this database's backup before it is replaced.
+                let written = try FileAccess.write(data, to: file) { previous in
+                    try DatabaseBackups.keep(previous, for: id)
+                }
                 return (FileAccess.state(file) ?? written, Hash.sha256(data))
             }.value
             remember(state, hash)
@@ -234,6 +238,8 @@ final class DatabaseSession: ObservableObject, Identifiable {
             needsFolder = false
             CredentialIdentities.update(for: database, reference: reference)
             if mergedChanges { ToastCenter.shared.show(String(localized: "Merged changes from another device")) }
+        } catch let error as FileWriteError {
+            saveError = error.localizedDescription
         } catch {
             saveError = String(localized: "The database could not be saved: \(error.localizedDescription)")
             if !file.followsFolder && Self.isAccessError(error) { needsFolder = true }

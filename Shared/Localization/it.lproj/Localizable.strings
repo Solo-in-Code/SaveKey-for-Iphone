@@ -315,6 +315,7 @@
 "Saved in “%@”" = "Destinazione: «%@»";
 "SaveKey" = "SaveKey";
 "SaveKey AutoFill is on" = "L'inserimento automatico di SaveKey è attivo";
+"SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@" = "SaveKey non è riuscito a conservare una copia della versione precedente, quindi non è stato salvato nulla: %@";
 "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty." = "SaveKey è software libero: puoi ridistribuirlo e modificarlo secondo i termini della GNU Affero General Public License, versione 3 o (a tua scelta) qualsiasi versione successiva. Viene fornito senza alcuna garanzia.";
 "SaveKey now follows “%@” in “%@”" = "SaveKey ora segue «%1$@» in «%2$@»";
 "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps." = "SaveKey legge e scrive database KeePass standard (KDBX 3.1 e 4.x), compatibili con KeePass, KeePassXC, KeePassDX e altre app KeePass.";
@@ -365,6 +366,8 @@
 "The database header is invalid: %@." = "L'intestazione del database non è valida: %@.";
 "The database is corrupted: %@." = "Il database è danneggiato: %@.";
 "The file could not be accessed. Try opening it again from Files." = "Impossibile accedere al file. Riaprilo da File.";
+"The file didn’t read back as written, so SaveKey put the previous version back." = "Il file non si è riletto così come era stato scritto, quindi SaveKey ha rimesso la versione precedente.";
+"The file didn’t read back as written." = "Il file non si è riletto così come era stato scritto.";
 "The file was changed by another app or device, but SaveKey couldn’t read the new version: %@" = "Il file è stato modificato da un'altra app o da un altro dispositivo, ma SaveKey non è riuscito a leggere la nuova versione: %@";
 "The file was replaced by a new copy" = "Il file è stato sostituito da una nuova copia";
 "The file was saved elsewhere with a different password or key file. Lock the database and unlock it with the new one to see the latest version." = "Il file è stato salvato altrove con una password o un file chiave diversi. Blocca il database e sbloccalo con quelli nuovi per vedere la versione più recente.";
