@@ -40,7 +40,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | | Duplicate entries | ✅ | ✅ | ✅ |
 | | Move entries and groups | ✅ | ✅ | ✅ |
 | | 69 standard icons, custom icons from pictures | ✅ | ✅ | ✅ |
-| Payment cards | New card, scan number/holder/expiry, brand, Luhn, KeePassDX template | ✅ | 🟡 no scanning (owner's choice); photos of the front and back can be kept | 🟡 no scanning (no camera on most computers); photos of the front and back can be kept, chosen from files |
+| Payment cards | New card, scan number/holder/expiry, brand, Luhn, KeePassDX template | ✅ | 🟡 no scanning (owner's choice); photos of the front and back can be kept | 🟡 no scanning (owner's choice, as on Android); photos of the front and back can be kept, chosen from files |
 | Secure notes | New note, Notes folder behaviour | ✅ | ✅ | ✅ |
 | Generator | Passwords (4–128, look-alikes, include/exclude), EFF passphrases | ✅ | ✅ | ✅ |
 | Databases | New database | ✅ | ✅ | ✅ |
