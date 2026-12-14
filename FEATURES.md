@@ -23,7 +23,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | Appearance | Automatic / Light / Dark, logo colours for icons | ✅ | ✅ | ✅ |
 | Languages | en, de, es, fr, it, pt-BR, pt-PT; choose in Settings | ✅ | ✅ | ✅ |
 | | Norwegian (Bokmål, Nynorsk) | ❌ | ⭐ | ⭐ |
-| Website icons | Optional site logos, off by default, fetched directly over HTTPS | ✅ | ❌ | ❌ planned (post-quantum TLS) |
+| Website icons | Optional site logos, off by default, fetched directly over HTTPS | ✅ | ❌ | ✅ (post-quantum TLS: X25519MLKEM768) |
 | Entries | Copy with auto-clearing clipboard | ✅ | ✅ | ✅ |
 | | Reveal with colour-coded characters | ✅ | ✅ | ✅ |
 | | Strength meter | ✅ | ✅ | ✅ |
