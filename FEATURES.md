@@ -16,7 +16,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 |---|---|---|---|---|
 | Formats | Read KDBX 3.1, 4.0, 4.1; save KDBX 4.x; AES-256, ChaCha20; Argon2d/id, AES-KDF; gzip | ✅ | ✅ | ✅ (Android's engine) |
 | Unlocking | Master password and/or key file (XML v1/v2, 32-byte, 64-hex, any file) | ✅ | ✅ | ✅ |
-| | Quick unlock (Face ID / Touch ID; fingerprint; system authentication) | ✅ | ✅ | ❌ planned: polkit, Windows Hello, Touch ID |
+| | Quick unlock (Face ID / Touch ID; fingerprint; system authentication) | ✅ | ✅ | 🟡 Linux: keyring and polkit (password or fingerprint); Windows Hello and Touch ID planned |
 | | Read-only mode, remembered per database | ✅ | ✅ | ✅ |
 | Browsing | Nested groups, search (all fields), sorting | ✅ | ✅ | ✅ |
 | | Custom icons, expired-entry markers | ✅ | ✅ | ✅ |
