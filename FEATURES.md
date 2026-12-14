@@ -25,11 +25,11 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | | Norwegian (Bokmål, Nynorsk) | ❌ | ⭐ | ⭐ |
 | Website icons | Optional site logos, off by default, fetched directly over HTTPS | ✅ | ❌ | ❌ planned (post-quantum TLS) |
 | Entries | Copy with auto-clearing clipboard | ✅ | ✅ | ✅ |
-| | Reveal with colour-coded characters | ✅ | ✅ | 🟡 colour-coded only in the generator |
-| | Strength meter | ✅ | ✅ | 🟡 only in the generator and for master passwords |
+| | Reveal with colour-coded characters | ✅ | ✅ | ✅ |
+| | Strength meter | ✅ | ✅ | ✅ |
 | | Protected custom fields, notes | ✅ | ✅ | ✅ |
-| | Tags | ✅ | ✅ | 🟡 edited, not shown in details |
-| | Expiry | ✅ | ✅ | 🟡 shown, not edited |
+| | Tags | ✅ | ✅ | ✅ |
+| | Expiry | ✅ | ✅ | ✅ |
 | | Attachments (preview, share/save, add, remove) | ✅ Quick Look | ✅ open, share, save | ✅ open in its app, save to…; no preview |
 | | Full history with restore | ✅ | ✅ | ✅ |
 | One-time passwords | TOTP (SHA-1/256/512), HOTP, Steam; live countdown | ✅ | ✅ | ✅ |
