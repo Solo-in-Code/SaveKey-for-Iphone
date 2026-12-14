@@ -41,7 +41,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | | Move entries and groups | ✅ | ✅ | ✅ |
 | | 69 standard icons, custom icons from pictures | ✅ | ✅ | ✅ |
 | Payment cards | New card, scan number/holder/expiry, brand, Luhn, KeePassDX template | ✅ | 🟡 no scanning (owner's choice); photos of the front and back can be kept | ❌ |
-| Secure notes | New note, Notes folder behaviour | ✅ | ✅ | ❌ |
+| Secure notes | New note, Notes folder behaviour | ✅ | ✅ | ✅ |
 | Generator | Passwords (4–128, look-alikes, include/exclude), EFF passphrases | ✅ | ✅ | ✅ |
 | Databases | New database | ✅ | ✅ | ✅ |
 | | Database settings (name, Recycle Bin, history limits, cipher, KDF with calibration, compression, change master key) | ✅ | ✅ | ✅ |
