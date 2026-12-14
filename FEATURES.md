@@ -36,7 +36,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | | Set up by QR, `otpauth://` link or by hand | ✅ camera | ✅ camera, picture | ✅ picture (screenshot), link, by hand |
 | | Reads KeePassXC, KeePass 2.47+, legacy KeePassXC, KeeOtp formats | ✅ | ✅ (engine) | ✅ (engine) |
 | Editing | Create, edit, delete entries and groups; Recycle Bin | ✅ | ✅ | ✅ |
-| | Group notes and "Include in search" | ✅ | ✅ | ❌ |
+| | Group notes and "Include in search" | ✅ | ✅ | ✅ |
 | | Duplicate entries | ✅ | ✅ | ✅ |
 | | Move entries and groups | ✅ | ✅ | ✅ |
 | | 69 standard icons, custom icons from pictures | ✅ | ✅ | ✅ |
