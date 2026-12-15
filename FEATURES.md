@@ -46,7 +46,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | Databases | New database | ✅ | ✅ | ✅ |
 | | Database settings (name, Recycle Bin, history limits, cipher, KDF with calibration, compression, change master key) | ✅ | ✅ | ✅ |
 | | Import from other password managers (Bitwarden JSON/CSV, Apple Passwords, Chrome/Edge/Brave, Firefox, 1Password, LastPass, Proton Pass), export as Bitwarden JSON or CSV | ❌ | ❌ | ⭐ in Database settings; into a new group, folders as groups; export after a warning (unencrypted) |
-| AutoFill | Fill passwords in other apps / browsers | ✅ Password AutoFill (only in `SaveKey.xcodeproj`, for paid Apple accounts) | ✅ Android Autofill, inline suggestions | 🟡 auto-type (KeePass sequences) on Wayland through the Remote Desktop portal; X11, then browser integration planned |
+| AutoFill | Fill passwords in other apps / browsers | ✅ Password AutoFill (only in `SaveKey.xcodeproj`, for paid Apple accounts) | ✅ Android Autofill, inline suggestions | 🟡 auto-type (KeePass sequences) on Wayland through the Remote Desktop portal and on X11 through XTEST; browser integration planned |
 | Sync | Check the file every few seconds, merge like KeePassXC, read-only shows the latest | ✅ | ✅ | ✅ (every 3 s) |
 | | Keep working when sync tools replace the file ("Follow in folder") | ✅ | ✅ | ✅ files are opened by path, so a replaced file is read from the same place |
 | | Offer conflict copies (rclone, Syncthing, Dropbox, Nextcloud, iCloud) for merging | ✅ | ✅ also InLines' copies; the merged copy is deleted (no Recently Deleted on Android) | ✅ also InLines' copies; the merged copy is deleted once the merge is saved |
