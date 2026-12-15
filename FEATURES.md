@@ -16,7 +16,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 |---|---|---|---|---|
 | Formats | Read KDBX 3.1, 4.0, 4.1; save KDBX 4.x; AES-256, ChaCha20; Argon2d/id, AES-KDF; gzip | ✅ | ✅ | ✅ (Android's engine) |
 | Unlocking | Master password and/or key file (XML v1/v2, 32-byte, 64-hex, any file) | ✅ | ✅ | ✅ |
-| | Quick unlock (Face ID / Touch ID; fingerprint; system authentication) | ✅ | ✅ | 🟡 Linux: keyring and polkit (password or fingerprint); Windows Hello and Touch ID planned |
+| | Quick unlock (Face ID / Touch ID; fingerprint; system authentication) | ✅ | ✅ | ✅ Linux: keyring and polkit (password or fingerprint), in the Flatpak too; Windows Hello; Touch ID or the Mac's password |
 | | Read-only mode, remembered per database | ✅ | ✅ | ✅ |
 | Browsing | Nested groups, search (all fields), sorting | ✅ | ✅ | ✅ |
 | | Custom icons, expired-entry markers | ✅ | ✅ | ✅ |
@@ -46,7 +46,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | Databases | New database | ✅ | ✅ | ✅ |
 | | Database settings (name, Recycle Bin, history limits, cipher, KDF with calibration, compression, change master key) | ✅ | ✅ | ✅ |
 | | Import from other password managers (Bitwarden JSON/CSV, Apple Passwords, Chrome/Edge/Brave, Firefox, 1Password, LastPass, Proton Pass), export as Bitwarden JSON or CSV | ❌ | ❌ | ⭐ in Database settings; into a new group, folders as groups; export after a warning (unencrypted) |
-| AutoFill | Fill passwords in other apps / browsers | ✅ Password AutoFill (only in `SaveKey.xcodeproj`, for paid Apple accounts) | ✅ Android Autofill, inline suggestions | 🟡 auto-type (KeePass sequences) on Wayland through the Remote Desktop portal and on X11 through XTEST; browser integration planned |
+| AutoFill | Fill passwords in other apps / browsers | ✅ Password AutoFill (only in `SaveKey.xcodeproj`, for paid Apple accounts) | ✅ Android Autofill, inline suggestions | ✅ browser integration through the KeePassXC-Browser extension (off by default; each browser asks once); auto-type (KeePass sequences) on Linux (Wayland portal, X11), Windows and macOS |
 | Sync | Check the file every few seconds, merge like KeePassXC, read-only shows the latest | ✅ | ✅ | ✅ (every 3 s) |
 | | Keep working when sync tools replace the file ("Follow in folder") | ✅ | ✅ | ✅ files are opened by path, so a replaced file is read from the same place |
 | | Offer conflict copies (rclone, Syncthing, Dropbox, Nextcloud, iCloud) for merging | ✅ | ✅ also InLines' copies; the merged copy is deleted (no Recently Deleted on Android) | ✅ also InLines' copies; the merged copy is deleted once the merge is saved |
@@ -55,11 +55,11 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | | Privacy cover in the app switcher | ✅ | ✅ (FLAG_SECURE) | ➖ |
 | | Clipboard local-only with expiry; cleared when locking | ✅ | ✅ | ✅ (always cleared on quit) |
 | | Attachments in a protected temporary folder wiped on lock | ✅ | ✅ | ✅ (also on quit and start) |
-| Screen protection | Block screenshots, screen recording, AI screen readers | ✅ (screenshots blank on iOS 27 and later) | ✅ | ➖ Linux has no way to do it |
+| Screen protection | Block screenshots, screen recording, AI screen readers | ✅ (screenshots blank on iOS 27 and later) | ✅ | ➖ Linux has no way to do it; left out on Windows and macOS too, so every system has the same settings |
 | | Hide during screen sharing (only the logo) | ✅ | ✅ Android 15+; earlier, Block screenshots blanks recordings | ➖ |
 | | Keep other (AI) keyboards out | ✅ Allow other keyboards, off by default | 🟡 Android can't refuse them: same setting, a warning with Switch keyboard; every keyboard is asked not to learn (incognito) | ➖ |
 | Desktop | Keyboard shortcuts (KeePassXC style) | ➖ | ➖ | ⭐ |
-| Releases | Published release | ✅ v1.0.0, v1.1.0 | ✅ v1.0.0, v1.1.0 | ❌ (1.0.0 planned) |
+| Releases | Published release | ✅ v1.0.0, v1.1.0 | ✅ v1.0.0, v1.1.0 | ❌ (1.0.0 planned: Linux package and Flatpak; test builds for Windows and macOS) |
 
 InLines is the family's sync tool, not a password manager, so it has no column here: the SaveKey
 apps open the `.kdbx` files it keeps in step (and InLines is not finished yet).
