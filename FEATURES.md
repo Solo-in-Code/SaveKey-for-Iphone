@@ -59,7 +59,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | | Hide during screen sharing (only the logo) | ✅ | ✅ Android 15+; earlier, Block screenshots blanks recordings | ➖ |
 | | Keep other (AI) keyboards out | ✅ Allow other keyboards, off by default | 🟡 Android can't refuse them: same setting, a warning with Switch keyboard; every keyboard is asked not to learn (incognito) | ➖ |
 | Desktop | Keyboard shortcuts (KeePassXC style) | ➖ | ➖ | ⭐ |
-| Releases | Published release | ✅ v1.0.0, v1.1.0 | ✅ v1.0.0, v1.1.0 | ❌ (1.0.0 planned: Linux package and Flatpak; test builds for Windows and macOS) |
+| Releases | Published release | ✅ v1.0.0, v1.1.0 | ✅ v1.0.0, v1.1.0 | ✅ v1.0.0 (Linux package and Flatpak, Windows, Mac with Apple silicon) |
 
 InLines is the family's sync tool, not a password manager, so it has no column here: the SaveKey
 apps open the `.kdbx` files it keeps in step (and InLines is not finished yet).
