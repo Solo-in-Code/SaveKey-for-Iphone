@@ -15,7 +15,7 @@ attached to the session with push access).
 |---|---|---|---|
 | SaveKey for iPhone | [SaveKey-for-Iphone](https://github.com/Solo-in-Code/SaveKey-for-Iphone) | This repository. SwiftUI app. **The reference**: complete in every feature. | Released (v1.0.0, v1.1.0) |
 | SaveKey for Android | [SaveKey-for-Android](https://github.com/Solo-in-Code/SaveKey-for-Android) | Kotlin, Jetpack Compose. Owns the shared engine (`core/`). | Released (v1.0.0, v1.1.0) |
-| SaveKey for Desktop | [SaveKey-for-Desktop](https://github.com/Solo-in-Code/SaveKey-for-Desktop) | Kotlin and Compose for Desktop, with Android's engine. Linux, Windows and macOS. | Released (v1.0.0) |
+| SaveKey for Desktop | [SaveKey-for-Desktop](https://github.com/Solo-in-Code/SaveKey-for-Desktop) | Kotlin and Compose for Desktop, with Android's engine. Linux, Windows and macOS. | Released (v1.0.0, v1.0.1) |
 | InLines | [InLines](https://github.com/Solo-in-Code/InLines) | Post-quantum, peer-to-peer sync of `.kdbx` files between your own devices (Rust core; Apple, Android, Linux, Windows apps). The SaveKey apps open the files it keeps in step. | Released (v1.0.0) |
 
 **Parity rule.** SaveKey for iPhone is the reference. Android and Desktop follow it: same features,
