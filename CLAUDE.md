@@ -56,6 +56,8 @@ to the one that asked (for example an engine change for Desktop is an issue in S
   Claude Code". It is merged when the owner says so, as in the other SaveKey repositories: a local
   `--no-ff` merge as Solo-in-Code, message "Merge pull request #N from Solo-in-Code/<branch>" with
   the PR title as the second paragraph, then the Tests workflow on main is checked.
+- **Status-only updates** (a released version in the family table or in the opening lines, and
+  nothing else) don't wait for "merge it": they are merged the same way once their checks pass.
 - **No personal details in the repository:** no personal name (code notices say "the SaveKey
   contributors", the logo's say "the SaveKey project"), no Apple team ID, real bundle ID or
   `xcuserdata`. Signing values live only in the owner's `SaveKey-Signing.xcconfig`, next to the
