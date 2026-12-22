@@ -223,7 +223,7 @@ struct ExportView: View {
         Form {
             Group {
                 protectedSection
-                if #available(iOS 26.0, *) { otherAppSection }
+                if #available(iOS 26.0, *), CredentialExchange.isIncluded { otherAppSection }
                 Section {
                     Text("An export isn’t encrypted: anyone who gets the file can read every password in it. Keep it only as long as you need it, then delete it.")
                         .foregroundStyle(.red)

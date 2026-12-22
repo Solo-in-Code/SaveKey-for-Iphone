@@ -27,7 +27,7 @@ leaves the places you keep it. See the [privacy policy](PRIVACY.md).
 | **Secure notes** | "New note" saves to the Notes folder (created on first use; new databases include it). Entries in the Notes folder and its subfolders are notes: the note comes first, and there are no Credentials or One-time password sections. If an entry there already has a username, password, URL or one-time password, those still show, so nothing is hidden. Lists show when a note was last edited rather than its text, and AutoFill leaves notes out. Folders named "Notes", "Secure Notes", "Notas", "Notizen" or "Note" are recognised. |
 | **Generator** | Character-set passwords (length 4–128, look-alike exclusion, custom include/exclude) and EFF-diceware passphrases. |
 | **Database settings** | Name, description, default username, Recycle Bin, history limits, cipher, KDF and its cost (with 1-second calibration), compression, master key / key file change. |
-| **Import and export** | Reads another password manager's export: Bitwarden (JSON, also with a password, or CSV), Apple Passwords, Chrome, Edge, Brave, Firefox, 1Password, LastPass, Proton Pass, or any CSV with a password column. It goes into a new group (database menu › Database settings), or into a new database from the start screen; folders become groups, and one-time passwords, custom fields, notes and cards come along. Exports as Bitwarden JSON protected with a password, directly to another app (iOS 26 or later), or, after a warning, as unencrypted Bitwarden JSON or CSV. See [Moving from another password manager](#moving-from-another-password-manager). |
+| **Import and export** | Reads another password manager's export: Bitwarden (JSON, also with a password, or CSV), Apple Passwords, Chrome, Edge, Brave, Firefox, 1Password, LastPass, Proton Pass, or any CSV with a password column. It goes into a new group (database menu › Database settings), or into a new database from the start screen; folders become groups, and one-time passwords, custom fields, notes and cards come along. Exports as Bitwarden JSON protected with a password, directly to another app (full project only, iOS 26 or later), or, after a warning, as unencrypted Bitwarden JSON or CSV. See [Moving from another password manager](#moving-from-another-password-manager). |
 | **Password AutoFill** | Extension that suggests entries matching the website, with search and Face ID. Optional QuickType suggestions (usernames and domains only). Copies the TOTP code after filling. |
 | **Saving** | Every change is saved to the database file at once. Before each save, SaveKey keeps the version that was on disk, still encrypted, in its own storage: one copy per database, not included in iCloud or computer backups, and deleted when you remove the database from the list. After saving, SaveKey reads the file back; if it isn't exactly what was written, the previous version is put back. |
 | **Sync** | While a database is open, SaveKey checks the file every few seconds and whenever you return to the app. Changes saved elsewhere are merged in the way KeePassXC's *Merge From Database* does it, also when you save on the iPhone after the file changed. A database opened read-only simply shows the latest version. "Open from a synced folder" and "Follow in folder…" make SaveKey find the file by its name in its folder, so it keeps working when rclone, Syncthing and similar tools replace the file. Conflict copies (rclone bisync, Syncthing, Dropbox, Nextcloud, iCloud) are offered for merging. See [Syncing with KeePassXC](#syncing-with-keepassxc-on-a-computer). |
@@ -107,7 +107,7 @@ Password AutoFill needs a paid Apple Developer Program membership, so there are 
 
 | Project | Account | Includes |
 |---|---|---|
-| `SaveKey-Free.xcodeproj` | Free Apple ID (Personal Team) | Everything except Password AutoFill and receiving entries from another app's "Export to another app". Needs no special capabilities. |
+| `SaveKey-Free.xcodeproj` | Free Apple ID (Personal Team) | Everything except Password AutoFill and "Export to another app" (in both directions). Needs no special capabilities. |
 | `SaveKey.xcodeproj` | Paid developer account | Full app plus the AutoFill extension. |
 
 Open only one of the two at a time. Both use the same `KeePassCore` package, and Xcode can't open
@@ -256,11 +256,11 @@ Passkeys, attachments and password history aren't imported. SaveKey says how man
 file has, so you don't delete them by mistake.
 
 **From app to app, without a file.** On iOS 26 and later, password managers can hand entries to each other
-("Export to another app", the FIDO Credential Exchange Format). SaveKey can send this way from its Export
-screen. To receive, an app needs a Password AutoFill extension, or iOS doesn't list it: only the full
-`SaveKey.xcodeproj` has one, and it needs a paid Apple developer account. SaveKey built from
-`SaveKey-Free.xcodeproj` therefore isn't in the list of Apple Passwords, Bitwarden and others; use a file.
-Neither direction has been tried between two apps on an iPhone yet.
+("Export to another app", the FIDO Credential Exchange Format). SaveKey takes part only when it is built from
+`SaveKey.xcodeproj`: to receive, an app needs a Password AutoFill extension, or iOS doesn't list it, and that
+needs a paid Apple developer account. Sending from the free project was tried on an iPhone, and iOS refused it
+("Couldn't communicate with a helper application"), so the free project doesn't show the button: export a file
+protected with a password instead. The full project hasn't been tried on an iPhone yet.
 
 ## Known limitations
 

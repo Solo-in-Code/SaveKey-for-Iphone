@@ -7,12 +7,20 @@ import KeePassCore
 /// Apple's "Export to another app" (iOS 26 or later): iOS hands entries from one password manager to another,
 /// after Face ID and without a file. The entries themselves are written and read by CredentialExchangeFormat.
 ///
-/// Sending is an ordinary call. To receive, iOS only offers apps with a Password AutoFill extension that says it
-/// takes part (SupportsCredentialExchange in AutoFill/Info.plist), so only SaveKey.xcodeproj can: iOS then opens
-/// SaveKey with an activity (NSUserActivityTypes in App/Info.plist) that carries a token for the entries.
+/// Only SaveKey.xcodeproj takes part, in both directions. To receive, iOS only offers apps with a Password AutoFill
+/// extension that says so (SupportsCredentialExchange in AutoFill/Info.plist); it then opens SaveKey with an
+/// activity (NSUserActivityTypes in App/Info.plist) that carries a token for the entries. Sending from the free
+/// project, which can't have the AutoFill entitlement, fails on an iPhone with "Couldn’t communicate with a helper
+/// application".
 @available(iOS 26.0, *)
 @MainActor
 enum CredentialExchange {
+    /// Whether this build of SaveKey takes part: the full project declares the activity, the free one doesn't.
+    static var isIncluded: Bool {
+        (Bundle.main.object(forInfoDictionaryKey: "NSUserActivityTypes") as? [String])?
+            .contains("ASCredentialExchangeActivityType") == true
+    }
+
     /// Shows iOS's list of apps, and hands the entries to the one the user picks. Returns how many.
     static func send(_ database: Database) async throws -> Int {
         guard let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
