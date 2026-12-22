@@ -7,8 +7,10 @@
 "%@ unlock needs to be set up again. Unlock with your master password." = "%@ unlock needs to be set up again. Unlock with your master password.";
 "%@ · %lld bits" = "%@ · %lld bits";
 "%lld entries exported to “%@”." = "%lld entries exported to “%@”.";
+"%lld entries from %@ are waiting. Unlock the database to add them to, or create a new one with them." = "%lld entries from %@ are waiting. Unlock the database to add them to, or create a new one with them.";
 "%lld entries from %@ go into this new database, with its folders as groups." = "%lld entries from %@ go into this new database, with its folders as groups.";
 "%lld entries from %@. They go into a new group, “%@”." = "%lld entries from %@. They go into a new group, “%@”.";
+"%lld entries handed to the other app." = "%lld entries handed to the other app.";
 "%lld entries imported into “%@”." = "%lld entries imported into “%@”.";
 "%lld results" = "%lld results";
 "(unnamed)" = "(unnamed)";
@@ -52,6 +54,7 @@
 "Base32 secret key" = "Base32 secret key";
 "Biometrics" = "Biometrics";
 "Bitwarden (JSON)" = "Bitwarden (JSON)";
+"Bitwarden’s encrypted JSON, which Bitwarden and SaveKey can import. Without the password, nobody can open the file, not even you." = "Bitwarden’s encrypted JSON, which Bitwarden and SaveKey can import. Without the password, nobody can open the file, not even you.";
 "Block screenshots" = "Block screenshots";
 "Brackets ([]{}()<>)" = "Brackets ([]{}()<>)";
 "Calibrate for 1 second" = "Calibrate for 1 second";
@@ -134,10 +137,12 @@
 "Digitize card" = "Digitize card";
 "Digits" = "Digits";
 "Digits (0–9)" = "Digits (0–9)";
+"Directly to another app" = "Directly to another app";
 "Discard changes" = "Discard changes";
 "Discard changes?" = "Discard changes?";
 "Display" = "Display";
 "Done" = "Done";
+"Don’t import them" = "Don’t import them";
 "Duplicate" = "Duplicate";
 "e.g. work, finance" = "e.g. work, finance";
 "Edit" = "Edit";
@@ -161,6 +166,8 @@
 "Expires" = "Expires";
 "Expiry date" = "Expiry date";
 "Export" = "Export";
+"Export to another app…" = "Export to another app…";
+"Export with this password" = "Export with this password";
 "Export…" = "Export…";
 "Extended ASCII (é, ß, ¿…)" = "Extended ASCII (é, ß, ¿…)";
 "Fair" = "Fair";
@@ -204,6 +211,8 @@
 "Inherit" = "Inherit";
 "Internal error: invalid key or IV length." = "Internal error: invalid key or IV length.";
 "Internet" = "Internet";
+"iOS couldn’t hand over the entries: %@" = "iOS couldn’t hand over the entries: %@";
+"iOS hands the entries to the password manager you choose, without a file. Each app decides what it takes: check the entries there before you delete anything here." = "iOS hands the entries to the password manager you choose, without a file. Each app decides what it takes: check the entries there before you delete anything here.";
 "Issuer (e.g. GitHub)" = "Issuer (e.g. GitHub)";
 "Iterations: %lld" = "Iterations: %lld";
 "Keep %lld versions per entry" = "Keep %lld versions per entry";
@@ -292,6 +301,7 @@
 "Passphrases use the EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0." = "Passphrases use the EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0.";
 "Password" = "Password";
 "Password AutoFill" = "Password AutoFill";
+"Password for the file" = "Password for the file";
 "Password generator" = "Password generator";
 "Passwords" = "Passwords";
 "Paste otpauth:// link" = "Paste otpauth:// link";
@@ -304,6 +314,7 @@
 "Privacy policy" = "Privacy policy";
 "Prompt for %@ automatically" = "Prompt for %@ automatically";
 "Protected" = "Protected";
+"Protected with a password" = "Protected with a password";
 "QuickType suggestions share usernames and website addresses (never passwords) with iOS so it can offer them above the keyboard. They update when you open or save a database." = "QuickType suggestions share usernames and website addresses (never passwords) with iOS so it can offer them above the keyboard. They update when you open or save a database.";
 "Read: %@." = "Read: %@.";
 "Reading card…" = "Reading card…";
@@ -375,6 +386,7 @@
 "Tap the card to show or hide the number." = "Tap the card to show or hide the number.";
 "Tap the lock to mark a field as protected (hidden and encrypted in memory)." = "Tap the lock to mark a field as protected (hidden and encrypted in memory).";
 "That is not a valid otpauth:// QR code." = "That is not a valid otpauth:// QR code.";
+"That password doesn’t open this export. Try again." = "That password doesn’t open this export. Try again.";
 "The camera scanner isn't available on this device. Use photos of the card instead." = "The camera scanner isn't available on this device. Use photos of the card instead.";
 "The card couldn't be read. Try again in good light on a dark background, or type the details." = "The card couldn't be read. Try again in good light on a dark background, or type the details.";
 "The clipboard does not contain an OTP link or secret." = "The clipboard does not contain an OTP link or secret.";
@@ -407,11 +419,15 @@
 "This cannot be undone." = "This cannot be undone.";
 "This card expired %@." = "This card expired %@.";
 "This card number doesn't pass the card checksum — check for a typo or a misread digit." = "This card number doesn't pass the card checksum — check for a typo or a misread digit.";
+"This database is open read-only. Open one you can change, then export to SaveKey again." = "This database is open read-only. Open one you can change, then export to SaveKey again.";
 "This entry expired %@." = "This entry expired %@.";
-"This export is encrypted. Export again without encryption, import that file, then delete it." = "This export is encrypted. Export again without encryption, import that file, then delete it.";
+"This export is damaged: its contents were changed after it was made." = "This export is damaged: its contents were changed after it was made.";
+"This export is protected with a password. Enter the password it was exported with." = "This export is protected with a password. Enter the password it was exported with.";
+"This export only opens in the account it comes from. Export again with a password of your own (“Password protected”) or without encryption." = "This export only opens in the account it comes from. Export again with a password of your own (“Password protected”) or without encryption.";
 "This file has no entries." = "This file has no entries.";
 "This file is not a KeePass database." = "This file is not a KeePass database.";
 "This group is empty" = "This group is empty";
+"This needs a passcode on the iPhone and another password manager that accepts entries from apps." = "This needs a passcode on the iPhone and another password manager that accepts entries from apps.";
 "This note expired %@." = "This note expired %@.";
 "This note is empty." = "This note is empty.";
 "This number doesn't pass the card checksum." = "This number doesn't pass the card checksum.";
@@ -458,6 +474,7 @@
 "When enabled, the derived key is stored in this device's Keychain, protected by %@." = "When enabled, the derived key is stored in this device's Keychain, protected by %@.";
 "When you sign in to a website or app, tap the key icon above the keyboard and choose SaveKey." = "When you sign in to a website or app, tap the key icon above the keyboard and choose SaveKey.";
 "While the screen is recorded, mirrored, shared or controlled remotely, for example by an AI assistant, SaveKey shows only its logo." = "While the screen is recorded, mirrored, shared or controlled remotely, for example by an AI assistant, SaveKey shows only its logo.";
+"Without encryption" = "Without encryption";
 "Words from the EFF long word list (7,776 words, ~12.9 bits each)." = "Words from the EFF long word list (7,776 words, ~12.9 bits each).";
 "Words: %lld" = "Words: %lld";
 "Write your note" = "Write your note";

@@ -43,6 +43,9 @@ final class AppState: ObservableObject {
     @Published var isObscured = false
     @Published var pendingUnlock: DatabaseReference?
     @Published var openError: String?
+    /// Entries another password manager handed over, until they are added to a database. Only in memory, and
+    /// forgotten when SaveKey goes to the background.
+    @Published var received: ImportedPasswords?
     /// Whether the database list should offer to unlock the last-used database
     /// (on launch and after an automatic lock, but not after locking manually).
     var shouldAutoOpenLastDatabase = true
@@ -72,6 +75,7 @@ final class AppState: ObservableObject {
         case .background:
             isObscured = true
             backgroundedAt = Date()
+            received = nil
             if timeout == 0 && session != nil { lock(automatic: true) }
         @unknown default:
             break
@@ -152,6 +156,7 @@ struct RootView: View {
         } message: {
             Text(appState.openError ?? "")
         }
+        .receivesCredentialExchange(appState)
     }
 }
 

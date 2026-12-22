@@ -57,6 +57,10 @@
 	<string>SaveKey uses Face ID to unlock your password databases.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose an image to use as a custom entry icon.</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>ASCredentialExchangeActivityType</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIPrefersShowingLanguageSettings</key>

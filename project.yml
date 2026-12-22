@@ -72,6 +72,8 @@ targets:
         UIPrefersShowingLanguageSettings: true
         KCAppGroupIdentifier: $(APP_GROUP_ID)
         KCKeychainAccessGroup: $(KEYCHAIN_GROUP)
+        # iOS opens SaveKey with this when another password manager hands it its entries (iOS 26, CredentialExchange.swift).
+        NSUserActivityTypes: [ASCredentialExchangeActivityType]
         CFBundleDocumentTypes:
           - CFBundleTypeName: KeePass Database
             CFBundleTypeRole: Editor
@@ -126,6 +128,9 @@ targets:
             ASCredentialProviderExtensionShowsConfigurationUI: true
             ASCredentialProviderExtensionCapabilities:
               ProvidesPasswords: true
+              # Puts SaveKey in the list of "Export to another app" of Apple Passwords and others (iOS 26).
+              SupportsCredentialExchange: true
+              SupportedCredentialExchangeVersions: ["1.0"]
     entitlements:
       path: AutoFill/SaveKeyAutoFill.entitlements
       properties:

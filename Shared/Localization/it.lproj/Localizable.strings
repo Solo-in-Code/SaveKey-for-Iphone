@@ -7,8 +7,10 @@
 "%@ unlock needs to be set up again. Unlock with your master password." = "Lo sblocco con %@ deve essere configurato di nuovo. Sblocca con la password principale.";
 "%@ · %lld bits" = "%1$@ · %2$lld bit";
 "%lld entries exported to “%@”." = "%1$lld voci esportate in «%2$@».";
+"%lld entries from %@ are waiting. Unlock the database to add them to, or create a new one with them." = "%1$lld voci da %2$@ sono in attesa. Sblocca il database a cui aggiungerle o creane uno nuovo con esse.";
 "%lld entries from %@ go into this new database, with its folders as groups." = "%1$lld voci da %2$@ vanno in questo nuovo database, con le sue cartelle come gruppi.";
 "%lld entries from %@. They go into a new group, “%@”." = "%1$lld voci da %2$@. Andranno in un nuovo gruppo, «%3$@».";
+"%lld entries handed to the other app." = "%lld voci consegnate all'altra app.";
 "%lld entries imported into “%@”." = "%1$lld voci importate in «%2$@».";
 "%lld results" = "%lld risultati";
 "(unnamed)" = "(senza nome)";
@@ -52,6 +54,7 @@
 "Base32 secret key" = "Chiave segreta (Base32)";
 "Biometrics" = "Biometria";
 "Bitwarden (JSON)" = "Bitwarden (JSON)";
+"Bitwarden’s encrypted JSON, which Bitwarden and SaveKey can import. Without the password, nobody can open the file, not even you." = "Il JSON cifrato di Bitwarden, che Bitwarden e SaveKey possono importare. Senza la password nessuno può aprire il file, nemmeno tu.";
 "Block screenshots" = "Blocca gli screenshot";
 "Brackets ([]{}()<>)" = "Parentesi ([]{}()<>)";
 "Calibrate for 1 second" = "Calibra su 1 secondo";
@@ -134,10 +137,12 @@
 "Digitize card" = "Digitalizza carta";
 "Digits" = "Cifre";
 "Digits (0–9)" = "Cifre (0–9)";
+"Directly to another app" = "Direttamente a un'altra app";
 "Discard changes" = "Annulla modifiche";
 "Discard changes?" = "Annullare le modifiche?";
 "Display" = "Visualizzazione";
 "Done" = "Fine";
+"Don’t import them" = "Non importarle";
 "Duplicate" = "Duplica";
 "e.g. work, finance" = "es. lavoro, finanze";
 "Edit" = "Modifica";
@@ -161,6 +166,8 @@
 "Expires" = "Scade";
 "Expiry date" = "Data di scadenza";
 "Export" = "Esporta";
+"Export to another app…" = "Esporta in un'altra app…";
+"Export with this password" = "Esporta con questa password";
 "Export…" = "Esporta…";
 "Extended ASCII (é, ß, ¿…)" = "ASCII esteso (é, ß, ¿…)";
 "Fair" = "Discreta";
@@ -204,6 +211,8 @@
 "Inherit" = "Eredita";
 "Internal error: invalid key or IV length." = "Errore interno: lunghezza della chiave o dell'IV non valida.";
 "Internet" = "Internet";
+"iOS couldn’t hand over the entries: %@" = "iOS non è riuscito a consegnare le voci: %@";
+"iOS hands the entries to the password manager you choose, without a file. Each app decides what it takes: check the entries there before you delete anything here." = "iOS consegna le voci al gestore di password che scegli, senza alcun file. Ogni app decide che cosa accettare: controlla le voci lì prima di eliminare qualcosa qui.";
 "Issuer (e.g. GitHub)" = "Emittente (es. GitHub)";
 "Iterations: %lld" = "Iterazioni: %lld";
 "Keep %lld versions per entry" = "Conserva %lld versioni per voce";
@@ -292,6 +301,7 @@
 "Passphrases use the EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0." = "Le passphrase usano la EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0.";
 "Password" = "Password";
 "Password AutoFill" = "Inserimento automatico password";
+"Password for the file" = "Password del file";
 "Password generator" = "Generatore di password";
 "Passwords" = "Password";
 "Paste otpauth:// link" = "Incolla link otpauth://";
@@ -304,6 +314,7 @@
 "Privacy policy" = "Informativa sulla privacy";
 "Prompt for %@ automatically" = "Richiedi %@ automaticamente";
 "Protected" = "Protetto";
+"Protected with a password" = "Protetta da password";
 "QuickType suggestions share usernames and website addresses (never passwords) with iOS so it can offer them above the keyboard. They update when you open or save a database." = "I suggerimenti QuickType condividono nomi utente e indirizzi web (mai le password) con iOS per mostrarli sopra la tastiera. Si aggiornano quando apri o salvi un database.";
 "Read: %@." = "Letto: %@.";
 "Reading card…" = "Lettura della carta…";
@@ -375,6 +386,7 @@
 "Tap the card to show or hide the number." = "Tocca la carta per mostrare o nascondere il numero.";
 "Tap the lock to mark a field as protected (hidden and encrypted in memory)." = "Tocca il lucchetto per contrassegnare un campo come protetto (nascosto e cifrato in memoria).";
 "That is not a valid otpauth:// QR code." = "Questo non è un codice QR otpauth:// valido.";
+"That password doesn’t open this export. Try again." = "Questa password non apre l'esportazione. Riprova.";
 "The camera scanner isn't available on this device. Use photos of the card instead." = "Lo scanner della fotocamera non è disponibile su questo dispositivo. Usa invece le foto della carta.";
 "The card couldn't be read. Try again in good light on a dark background, or type the details." = "Impossibile leggere la carta. Riprova con una buona luce su uno sfondo scuro, oppure inserisci i dati.";
 "The clipboard does not contain an OTP link or secret." = "Gli appunti non contengono un link OTP né una chiave segreta.";
@@ -407,11 +419,15 @@
 "This cannot be undone." = "Questa azione non può essere annullata.";
 "This card expired %@." = "Questa carta è scaduta il %@.";
 "This card number doesn't pass the card checksum — check for a typo or a misread digit." = "Questo numero di carta non supera il controllo — verifica che non ci siano errori di battitura o cifre lette male.";
+"This database is open read-only. Open one you can change, then export to SaveKey again." = "Questo database è aperto in sola lettura. Aprine uno che puoi modificare, poi esporta di nuovo in SaveKey.";
 "This entry expired %@." = "Questa voce è scaduta il %@.";
-"This export is encrypted. Export again without encryption, import that file, then delete it." = "Questa esportazione è cifrata. Esporta di nuovo senza cifratura, importa quel file e poi eliminalo.";
+"This export is damaged: its contents were changed after it was made." = "Questa esportazione è danneggiata: il contenuto è stato modificato dopo la creazione.";
+"This export is protected with a password. Enter the password it was exported with." = "Questa esportazione è protetta da password. Inserisci la password con cui è stata esportata.";
+"This export only opens in the account it comes from. Export again with a password of your own (“Password protected”) or without encryption." = "Questa esportazione si apre solo nell'account da cui proviene. Esporta di nuovo con una password scelta da te («Protetto da password») o senza cifratura.";
 "This file has no entries." = "Questo file non contiene voci.";
 "This file is not a KeePass database." = "Questo file non è un database KeePass.";
 "This group is empty" = "Questo gruppo è vuoto";
+"This needs a passcode on the iPhone and another password manager that accepts entries from apps." = "Servono un codice sull'iPhone e un altro gestore di password che accetti voci da altre app.";
 "This note expired %@." = "Questa nota è scaduta il %@.";
 "This note is empty." = "Questa nota è vuota.";
 "This number doesn't pass the card checksum." = "Questo numero non supera il controllo della carta.";
@@ -458,6 +474,7 @@
 "When enabled, the derived key is stored in this device's Keychain, protected by %@." = "Se attivo, la chiave derivata viene salvata nel portachiavi di questo dispositivo, protetta da %@.";
 "When you sign in to a website or app, tap the key icon above the keyboard and choose SaveKey." = "Quando accedi a un sito web o a un'app, tocca l'icona della chiave sopra la tastiera e scegli SaveKey.";
 "While the screen is recorded, mirrored, shared or controlled remotely, for example by an AI assistant, SaveKey shows only its logo." = "Mentre lo schermo viene registrato, duplicato, condiviso o controllato da remoto, ad esempio da un assistente IA, SaveKey mostra solo il suo logo.";
+"Without encryption" = "Senza cifratura";
 "Words from the EFF long word list (7,776 words, ~12.9 bits each)." = "Parole dalla lista lunga dell'EFF (7.776 parole, ~12,9 bit ciascuna).";
 "Words: %lld" = "Parole: %lld";
 "Write your note" = "Scrivi la tua nota";

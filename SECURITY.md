@@ -23,7 +23,8 @@ In scope: the KDBX reader and writer and the cryptography in `Packages/KeePassCo
 key file handling; Face ID quick unlock and the Keychain; the AutoFill extension; the clipboard;
 screen protection (the cover during screen capture, screenshot blocking, keyboards); attachments;
 file access and sync, including the backup kept before each save; reading other password managers'
-export files, and the temporary file of an export.
+export files, and the temporary file of an export, its encryption with a password, and handing entries
+to or from another app.
 
 Out of scope: attacks that need a jailbroken or already compromised device; weaknesses in other apps
 or services (KeePassXC, sync tools, cloud storage); and weak master passwords.

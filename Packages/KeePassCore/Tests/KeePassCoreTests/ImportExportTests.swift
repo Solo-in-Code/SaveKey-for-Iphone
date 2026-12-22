@@ -222,7 +222,7 @@ final class ImportExportTests: XCTestCase {
 
     func testRefusedFiles() {
         XCTAssertEqual(error(#"{"encrypted": true, "items": []}"#), .encrypted)
-        XCTAssertEqual(error(#"{"encrypted": true, "passwordProtected": true, "data": "x"}"#), .encrypted)
+        XCTAssertEqual(error(#"{"encrypted": true, "passwordProtected": true, "data": "x"}"#), .passwordNeeded)
         XCTAssertEqual(error("a,b,c\n1,2,3"), .unknownFormat)
         XCTAssertEqual(error("{not json"), .unknownFormat)
         XCTAssertEqual(error("[1]"), .unknownFormat)

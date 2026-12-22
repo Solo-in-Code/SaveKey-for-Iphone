@@ -26,6 +26,7 @@
 		8D59AF69B0CB56EF47F000F7 /* CardStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9CF4E0427284DC49820103 /* CardStyle.swift */; };
 		971918B4293A2712FF415EFE /* AppSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA44DA3B932BD8596997E234 /* AppSettingsView.swift */; };
 		97F35F0F89DD9AC8E8F72DA6 /* EntryEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA6D198753D0B2523FBBF59 /* EntryEditView.swift */; };
+		A215C1FB91D3AA60ABAACCCE /* CredentialExchange.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25836C6E9A4FA87DCC5D9A2 /* CredentialExchange.swift */; };
 		B06175722D379732B1535278 /* PaymentCardViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 204EB35728AFD8E8AEC221FF /* PaymentCardViews.swift */; };
 		B2ECF228124EE00921B55FF9 /* NewDatabaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF58A1EAA8FF435F0FC823AD /* NewDatabaseView.swift */; };
 		B4489BD7C6DE3ADA556F4C29 /* SaveKeyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 258F2C72E1DB81FFB555E5B7 /* SaveKeyApp.swift */; };
@@ -86,6 +87,7 @@
 		ECA1BCE697E8ACB4360B921E /* EntryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryDetailView.swift; sourceTree = "<group>"; };
 		EE0178C10EAD8AB187C6A0F5 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
 		EE1B19FD0CF7A12477D335FB /* KeePassCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KeePassCore; path = Packages/KeePassCore; sourceTree = SOURCE_ROOT; };
+		F25836C6E9A4FA87DCC5D9A2 /* CredentialExchange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialExchange.swift; sourceTree = "<group>"; };
 		F2FB5A5C0A80BA4901111CA1 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		F7412C0A6BBF6B94CEE60898 /* GroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -141,6 +143,7 @@
 			children = (
 				7A1B5BA62AD7A1EB8117CE6F /* Views */,
 				119433B2D517C809E8A7A3E1 /* Assets.xcassets */,
+				F25836C6E9A4FA87DCC5D9A2 /* CredentialExchange.swift */,
 				258F2C72E1DB81FFB555E5B7 /* SaveKeyApp.swift */,
 			);
 			path = App;
@@ -303,6 +306,7 @@
 				2BFA2CE1E2AEB7EE4416B778 /* OTPSetupView.swift in Sources */,
 				42DA9EE0E0183C97C8D21FE7 /* PasswordGeneratorView.swift in Sources */,
 				B06175722D379732B1535278 /* PaymentCardViews.swift in Sources */,
+				A215C1FB91D3AA60ABAACCCE /* CredentialExchange.swift in Sources */,
 				B4489BD7C6DE3ADA556F4C29 /* SaveKeyApp.swift in Sources */,
 				3E2126ED9634E39F76850BC8 /* SecureNotes.swift in Sources */,
 				FFD6082AF239F42D4A31A7E7 /* Theme.swift in Sources */,

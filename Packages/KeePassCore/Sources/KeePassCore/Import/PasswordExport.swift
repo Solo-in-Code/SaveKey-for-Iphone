@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import Foundation
 
-/// Writes the database for other password managers, in the same formats as SaveKey for Desktop. Both are
-/// unencrypted: the screen warns before. Entries in the Recycle Bin are left out; so are attachments and
+/// Writes the database for other password managers, in the same formats as SaveKey for Desktop, and as
+/// Bitwarden's password-protected JSON. The others are unencrypted: the screen warns before. Entries in the Recycle Bin are left out; so are attachments and
 /// history, which these formats can't hold.
 public enum PasswordExport {
     public struct Export: Sendable {
@@ -12,14 +12,14 @@ public enum PasswordExport {
         public let skipped: Int
     }
 
-    private static func entries(of db: Database) -> [KPEntry] {
+    static func entries(of db: Database) -> [KPEntry] {
         guard let bin = db.recycleBin else { return db.allEntries }
         let deleted = Set(bin.allEntries.map(ObjectIdentifier.init))
         return db.allEntries.filter { !deleted.contains(ObjectIdentifier($0)) }
     }
 
     /// The groups above the entry, without the top group: "Work/Mail".
-    private static func folder(of entry: KPEntry) -> String {
+    static func folder(of entry: KPEntry) -> String {
         var names: [String] = []
         var group = entry.parent
         while let g = group, g.parent != nil {
@@ -29,7 +29,7 @@ public enum PasswordExport {
         return names.joined(separator: "/")
     }
 
-    private static func otpLink(_ entry: KPEntry) -> String? { OTPConfig.from(entry: entry)?.uri }
+    static func otpLink(_ entry: KPEntry) -> String? { OTPConfig.from(entry: entry)?.uri }
 
     // MARK: Bitwarden JSON
 
@@ -94,6 +94,17 @@ public enum PasswordExport {
         ]
         let data = try JSONSerialization.data(withJSONObject: root, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
         return Export(data: data, count: items.count, skipped: 0)
+    }
+
+    /// A `bitwardenJSON` export in Bitwarden's password-protected format. Slow on purpose, so that guessing
+    /// the password is too: call it off the main thread.
+    public static func protect(_ export: Export, password: String) throws -> Export {
+        try protect(export, password: password, iterations: BitwardenEncryptedFile.defaultIterations)
+    }
+
+    static func protect(_ export: Export, password: String, iterations: UInt32) throws -> Export {
+        let data = try BitwardenEncryptedFile.seal(export.data, password: password, iterations: iterations)
+        return Export(data: data, count: export.count, skipped: export.skipped)
     }
 
     private static func text(_ value: String) -> Any { value.isEmpty ? NSNull() : value }
