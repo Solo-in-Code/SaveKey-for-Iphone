@@ -45,7 +45,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | Generator | Passwords (4–128, look-alikes, include/exclude), EFF passphrases | ✅ | ✅ | ✅ |
 | Databases | New database | ✅ | ✅ | ✅ |
 | | Database settings (name, Recycle Bin, history limits, cipher, KDF with calibration, compression, change master key) | ✅ | ✅ | ✅ |
-| | Import from other password managers (Bitwarden JSON/CSV, Apple Passwords, Chrome/Edge/Brave, Firefox, 1Password, LastPass, Proton Pass), export as Bitwarden JSON or CSV | ❌ | ❌ | ⭐ in Database settings; into a new group, folders as groups; export after a warning (unencrypted) |
+| | Import from other password managers (Bitwarden JSON/CSV, Apple Passwords, Chrome/Edge/Brave, Firefox, 1Password, LastPass, Proton Pass), export as Bitwarden JSON or CSV | ✅ in Database settings, or into a new database from the start screen; also Safari's ZIP, all Bitwarden item types, Proton Pass and LastPass cards | ❌ | ✅ in Database settings; into a new group, folders as groups; export after a warning (unencrypted) |
 | AutoFill | Fill passwords in other apps / browsers | ✅ Password AutoFill (only in `SaveKey.xcodeproj`, for paid Apple accounts) | ✅ Android Autofill, inline suggestions | 🟡 auto-type (KeePass sequences) on Linux (Wayland portal, X11), Windows and macOS, with each entry set for one-page or two-page logins (or its own sequence); browser integration in a later version |
 | Sync | Check the file every few seconds, merge like KeePassXC, read-only shows the latest | ✅ | ✅ | ✅ (every 3 s) |
 | | Keep working when sync tools replace the file ("Follow in folder") | ✅ | ✅ | ✅ files are opened by path, so a replaced file is read from the same place |

@@ -202,9 +202,14 @@ struct DatabaseSettingsView: View {
                     }
                 }
                 .themedRows()
+                .disabled(session.isReadOnly || isSaving)
+
+                // A read-only database can still be exported.
+                ImportExportSection()
+                    .themedRows()
+                    .disabled(isSaving)
             }
             .themedBackground()
-            .disabled(session.isReadOnly || isSaving)
             .navigationTitle("Database settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

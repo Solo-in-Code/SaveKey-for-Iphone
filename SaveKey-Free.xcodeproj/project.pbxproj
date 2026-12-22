@@ -29,6 +29,7 @@
 		B06175722D379732B1535278 /* PaymentCardViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 204EB35728AFD8E8AEC221FF /* PaymentCardViews.swift */; };
 		B2ECF228124EE00921B55FF9 /* NewDatabaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF58A1EAA8FF435F0FC823AD /* NewDatabaseView.swift */; };
 		B4489BD7C6DE3ADA556F4C29 /* SaveKeyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 258F2C72E1DB81FFB555E5B7 /* SaveKeyApp.swift */; };
+		B672FFEA8B2C3FF0B8C46C3D /* ImportExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9D1F18FB3D8E0955E03155 /* ImportExportView.swift */; };
 		B724C34E71BB7B5FF01714A3 /* WebsiteIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62641CC08B5276E0E489FBB3 /* WebsiteIcons.swift */; };
 		BC0A26A3A1418B38B826F532 /* Clipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E312F5EC756702B6EEF26E /* Clipboard.swift */; };
 		C19A1A38F2AB4DA05FC406F8 /* Icons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C08302C026A2A8A9BB21892 /* Icons.swift */; };
@@ -57,6 +58,7 @@
 		47C153B534413661E487C826 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		487CE8E0B2B477FBF29BFC82 /* DatabaseLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseLibrary.swift; sourceTree = "<group>"; };
 		4C1F630CD7532B6FD0FCC86F /* BiometricKeyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricKeyStore.swift; sourceTree = "<group>"; };
+		4C9D1F18FB3D8E0955E03155 /* ImportExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportExportView.swift; sourceTree = "<group>"; };
 		4DB38DE44702E259E48FBF53 /* IconPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconPickerView.swift; sourceTree = "<group>"; };
 		4E2373BFC8DF66A1F53E17AE /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		4F641F19AF48C224F0301345 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -171,6 +173,7 @@
 				7AA6D198753D0B2523FBBF59 /* EntryEditView.swift */,
 				F7412C0A6BBF6B94CEE60898 /* GroupView.swift */,
 				4DB38DE44702E259E48FBF53 /* IconPickerView.swift */,
+				4C9D1F18FB3D8E0955E03155 /* ImportExportView.swift */,
 				AF58A1EAA8FF435F0FC823AD /* NewDatabaseView.swift */,
 				E18823F2EED73B017C13C5D1 /* OTPSetupView.swift */,
 				0C86EC98F8C9D401855286F3 /* PasswordGeneratorView.swift */,
@@ -294,6 +297,7 @@
 				19ACAA5D05690C7047321A73 /* FileAccess.swift in Sources */,
 				2225DCD5A8BDF2232C197F70 /* GroupView.swift in Sources */,
 				8B026F7F358E7F1BFFF7BC98 /* IconPickerView.swift in Sources */,
+				B672FFEA8B2C3FF0B8C46C3D /* ImportExportView.swift in Sources */,
 				C19A1A38F2AB4DA05FC406F8 /* Icons.swift in Sources */,
 				B2ECF228124EE00921B55FF9 /* NewDatabaseView.swift in Sources */,
 				2BFA2CE1E2AEB7EE4416B778 /* OTPSetupView.swift in Sources */,

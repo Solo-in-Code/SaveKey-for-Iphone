@@ -6,6 +6,10 @@
 "%@ ending in %@" = "%1$@ se terminant par %2$@";
 "%@ unlock needs to be set up again. Unlock with your master password." = "Le déverrouillage par %@ doit être reconfiguré. Déverrouillez avec votre mot de passe principal.";
 "%@ · %lld bits" = "%1$@ · %2$lld bits";
+"%lld entries exported to “%@”." = "%1$lld entrées exportées dans « %2$@ ».";
+"%lld entries from %@ go into this new database, with its folders as groups." = "%1$lld entrées de %2$@ vont dans cette nouvelle base de données, avec ses dossiers comme groupes.";
+"%lld entries from %@. They go into a new group, “%@”." = "%1$lld entrées de %2$@. Elles vont dans un nouveau groupe, « %3$@ ».";
+"%lld entries imported into “%@”." = "%1$lld entrées importées dans « %2$@ ».";
 "%lld results" = "%lld résultats";
 "(unnamed)" = "(sans nom)";
 "(untitled)" = "(sans titre)";
@@ -34,6 +38,7 @@
 "Allow camera access in Settings to scan QR codes, or enter the secret manually." = "Autorisez l'accès à l'appareil photo dans Réglages pour scanner les codes QR, ou saisissez la clé secrète manuellement.";
 "Allow other keyboards" = "Autoriser d'autres claviers";
 "Also include" = "Inclure aussi";
+"An export isn’t encrypted: anyone who gets the file can read every password in it. Keep it only as long as you need it, then delete it." = "Un export n'est pas chiffré : quiconque obtient le fichier peut lire tous les mots de passe qu'il contient. Gardez-le seulement le temps nécessaire, puis supprimez-le.";
 "Another device or sync tool put back a version of the database without your latest changes, more than once. Your changes are kept on this iPhone, but SaveKey stopped saving them automatically. If you sync with “rclone copy”, use “rclone bisync” so changes go both ways." = "Un autre appareil ou outil de synchronisation a remis, plusieurs fois, une version de la base de données sans vos dernières modifications. Vos modifications sont conservées sur cet iPhone, mais SaveKey a cessé de les enregistrer automatiquement. Si vous synchronisez avec « rclone copy », utilisez « rclone bisync » pour que les modifications circulent dans les deux sens.";
 "App settings" = "Réglages de l'app";
 "Appearance" = "Apparence";
@@ -46,6 +51,7 @@
 "Banking" = "Banque";
 "Base32 secret key" = "Clé secrète (Base32)";
 "Biometrics" = "Biométrie";
+"Bitwarden (JSON)" = "Bitwarden (JSON)";
 "Block screenshots" = "Bloquer les captures d'écran";
 "Brackets ([]{}()<>)" = "Parenthèses et crochets ([]{}()<>)";
 "Calibrate for 1 second" = "Calibrer sur 1 seconde";
@@ -101,6 +107,7 @@
 "Create new database" = "Créer une base de données";
 "Created" = "Création";
 "Credentials" = "Identifiants";
+"CSV" = "CSV";
 "Custom fields" = "Champs personnalisés";
 "Custom fields need a name." = "Les champs personnalisés doivent avoir un nom.";
 "Custom icons" = "Icônes personnalisées";
@@ -153,6 +160,8 @@
 "Expiration" = "Expiration";
 "Expires" = "Expire";
 "Expiry date" = "Date d'expiration";
+"Export" = "Exporter";
+"Export…" = "Exporter…";
 "Extended ASCII (é, ß, ¿…)" = "ASCII étendu (é, ß, ¿…)";
 "Fair" = "Moyen";
 "Field name" = "Nom du champ";
@@ -160,6 +169,7 @@
 "File" = "Fichier";
 "Follow in folder…" = "Suivre dans le dossier…";
 "Follows the file in its folder" = "Suit le fichier dans son dossier";
+"For Apple Passwords, Chrome, Edge, Firefox and most others: logins only (title, web address, user name, password, notes, one-time code)." = "Pour Mots de passe d'Apple, Chrome, Edge, Firefox et la plupart des autres : identifiants seulement (titre, adresse web, nom d'utilisateur, mot de passe, notes, code à usage unique).";
 "Format" = "Format";
 "Front" = "Recto";
 "General" = "Général";
@@ -168,6 +178,7 @@
 "Generator" = "Générateur";
 "Group name" = "Nom du groupe";
 "Groups" = "Groupes";
+"Groups become folders; keeps notes, custom fields, one-time codes and cards. Attachments and history aren’t exported." = "Les groupes deviennent des dossiers ; les notes, champs personnalisés, codes à usage unique et cartes sont conservés. Les pièces jointes et l'historique ne sont pas exportés.";
 "Has one-time code" = "Possède un code à usage unique";
 "Hidden while your screen is shared" = "Masqué pendant le partage de votre écran";
 "Hide %@" = "Masquer %@";
@@ -184,6 +195,10 @@
 "If a sync tool such as rclone or Syncthing keeps replacing the file, use “Follow in folder…” so SaveKey finds it by its name." = "Si un outil de synchronisation comme rclone ou Syncthing remplace sans cesse le fichier, utilisez « Suivre dans le dossier… » pour que SaveKey le retrouve par son nom.";
 "Ignore for now" = "Ignorer pour l'instant";
 "Immediately" = "Immédiatement";
+"Import" = "Importer";
+"Import and export" = "Importer et exporter";
+"Import from another password manager…" = "Importer depuis un autre gestionnaire de mots de passe…";
+"Imported from %@" = "Importé de %@";
 "Include in search" = "Inclure dans la recherche";
 "Information" = "Informations";
 "Inherit" = "Hériter";
@@ -272,6 +287,7 @@
 "Other keyboards, including AI keyboards, can send what you type to their developers. When this is off, SaveKey always uses Apple’s keyboard. The change applies after you close SaveKey and open it again." = "D'autres claviers, y compris les claviers avec IA, peuvent envoyer ce que vous tapez à leurs développeurs. Quand cette option est désactivée, SaveKey utilise toujours le clavier d'Apple. Le changement s'applique une fois SaveKey fermé puis rouvert.";
 "Overwrite with my changes" = "Écraser avec mes modifications";
 "Parallelism: %lld" = "Parallélisme : %lld";
+"Passkeys not imported: %lld. SaveKey can’t use them, so don’t delete them from %@." = "Clés d'accès non importées : %1$lld. SaveKey ne peut pas les utiliser, ne les supprimez donc pas de %2$@.";
 "Passphrase" = "Phrase secrète";
 "Passphrases use the EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0." = "Les phrases secrètes utilisent la EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0.";
 "Password" = "Mot de passe";
@@ -291,6 +307,7 @@
 "QuickType suggestions share usernames and website addresses (never passwords) with iOS so it can offer them above the keyboard. They update when you open or save a database." = "Les suggestions QuickType partagent les noms d'utilisateur et les adresses web (jamais les mots de passe) avec iOS pour les proposer au-dessus du clavier. Elles sont mises à jour quand vous ouvrez ou enregistrez une base de données.";
 "Read: %@." = "Lu : %@.";
 "Reading card…" = "Lecture de la carte…";
+"Reads an export from Bitwarden (JSON or CSV), Apple Passwords, Chrome, Edge, Brave, Firefox, 1Password, LastPass or Proton Pass into a new group. Its folders become groups inside it." = "Lit un export de Bitwarden (JSON ou CSV), Mots de passe d'Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass dans un nouveau groupe. Ses dossiers deviennent des groupes à l'intérieur.";
 "Recycle Bin" = "Corbeille";
 "Regenerate" = "Régénérer";
 "Remember key files" = "Mémoriser les fichiers clés";
@@ -316,6 +333,7 @@
 "SaveKey" = "SaveKey";
 "SaveKey AutoFill is on" = "Le remplissage automatique SaveKey est activé";
 "SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@" = "SaveKey n'a pas pu conserver une copie de la version précédente, donc rien n'a été enregistré : %@";
+"SaveKey doesn’t recognise this file. In the other password manager, export as CSV or as unencrypted JSON." = "SaveKey ne reconnaît pas ce fichier. Dans l'autre gestionnaire de mots de passe, exportez en CSV ou en JSON non chiffré.";
 "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty." = "SaveKey est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la GNU Affero General Public License, version 3 ou (à votre choix) toute version ultérieure. Il est fourni sans aucune garantie.";
 "SaveKey now follows “%@” in “%@”" = "SaveKey suit désormais « %1$@ » dans « %2$@ »";
 "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps." = "SaveKey lit et écrit des bases KeePass standard (KDBX 3.1 et 4.x), compatibles avec KeePass, KeePassXC, KeePassDX et les autres apps KeePass.";
@@ -365,7 +383,9 @@
 "The database could not be saved: %@" = "Impossible d'enregistrer la base de données : %@";
 "The database header is invalid: %@." = "L'en-tête de la base de données n'est pas valide : %@.";
 "The database is corrupted: %@." = "La base de données est endommagée : %@.";
+"The export file isn’t encrypted: delete it when you’re done." = "Le fichier exporté n'est pas chiffré : supprimez-le quand vous avez terminé.";
 "The file could not be accessed. Try opening it again from Files." = "Impossible d'accéder au fichier. Rouvrez-le depuis Fichiers.";
+"The file couldn’t be written." = "Le fichier n'a pas pu être écrit.";
 "The file didn’t read back as written, so SaveKey put the previous version back." = "Le fichier ne s'est pas relu tel qu'il a été écrit : SaveKey a donc remis la version précédente.";
 "The file didn’t read back as written." = "Le fichier ne s'est pas relu tel qu'il a été écrit.";
 "The file was changed by another app or device, but SaveKey couldn’t read the new version: %@" = "Le fichier a été modifié par une autre app ou un autre appareil, mais SaveKey n'a pas pu lire la nouvelle version : %@";
@@ -388,6 +408,8 @@
 "This card expired %@." = "Cette carte a expiré le %@.";
 "This card number doesn't pass the card checksum — check for a typo or a misread digit." = "Ce numéro de carte ne passe pas la somme de contrôle — vérifiez qu'il n'y a pas de faute de frappe ou de chiffre mal lu.";
 "This entry expired %@." = "Cette entrée a expiré le %@.";
+"This export is encrypted. Export again without encryption, import that file, then delete it." = "Cet export est chiffré. Exportez à nouveau sans chiffrement, importez ce fichier, puis supprimez-le.";
+"This file has no entries." = "Ce fichier ne contient aucune entrée.";
 "This file is not a KeePass database." = "Ce fichier n'est pas une base de données KeePass.";
 "This group is empty" = "Ce groupe est vide";
 "This note expired %@." = "Cette note a expiré le %@.";

@@ -17,6 +17,9 @@ struct DatabaseListView: View {
     @State private var unlocking: DatabaseReference?
     @State private var removing: DatabaseReference?
     @State private var importError: String?
+    /// Another password manager's export, for a new database.
+    @State private var imported: ImportedPasswords?
+    @State private var passwordImportError: String?
 
     /// What the (single) file importer is choosing.
     private enum ImportTarget {
@@ -26,6 +29,8 @@ struct DatabaseListView: View {
         case folder
         /// The folder of an existing database, to follow it there by name.
         case follow(DatabaseReference)
+        /// Another password manager's export, for a new database.
+        case passwords
     }
 
     var body: some View {
@@ -36,6 +41,20 @@ struct DatabaseListView: View {
                 } else {
                     databaseList
                 }
+            }
+            .sheet(item: $imported) { passwords in
+                NewDatabaseView(imported: passwords) { session in
+                    imported = nil
+                    appState.session = session
+                }
+                .environmentObject(library)
+                .environmentObject(settings)
+            }
+            .alert("Import", isPresented: Binding(get: { passwordImportError != nil },
+                                                  set: { if !$0 { passwordImportError = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(verbatim: passwordImportError ?? "")
             }
             .navigationTitle("Databases")
             .toolbar {
@@ -70,6 +89,11 @@ struct DatabaseListView: View {
                         } label: {
                             Label("Create new database", systemImage: "plus.square.on.square")
                         }
+                        Button {
+                            choose(.passwords)
+                        } label: {
+                            Label("Import from another password manager…", systemImage: "square.and.arrow.down")
+                        }
                     } label: {
                         Image(systemName: "plus")
                     }
@@ -84,6 +108,7 @@ struct DatabaseListView: View {
                 case .database: importDatabase(url)
                 case .folder: openFolder(url, following: nil)
                 case .follow(let ref): openFolder(url, following: ref)
+                case .passwords: importPasswords(url)
                 }
             case .failure(let error):
                 importError = error.localizedDescription
@@ -240,6 +265,13 @@ struct DatabaseListView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
+                Button {
+                    choose(.passwords)
+                } label: {
+                    Label("Import from another password manager…", systemImage: "square.and.arrow.down")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
             }
             .controlSize(.large)
             .padding(.horizontal, 40)
@@ -249,8 +281,11 @@ struct DatabaseListView: View {
     }
 
     private var importTypes: [UTType] {
-        if case .database = importTarget { return [.kdbx, .data, .item] }
-        return [.folder]
+        switch importTarget {
+        case .database: return [.kdbx, .data, .item]
+        case .folder, .follow: return [.folder]
+        case .passwords: return [.item]
+        }
     }
 
     private func choose(_ target: ImportTarget) {
@@ -291,6 +326,16 @@ struct DatabaseListView: View {
             }
         } catch {
             importError = error.localizedDescription
+        }
+    }
+
+    private func importPasswords(_ url: URL) {
+        Task {
+            do {
+                imported = try await ImportedPasswords.read(url)
+            } catch {
+                passwordImportError = error.localizedDescription
+            }
         }
     }
 

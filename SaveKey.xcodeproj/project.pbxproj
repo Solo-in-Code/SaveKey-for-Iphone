@@ -34,6 +34,7 @@
 		92EB2E5EC8282C0E9AC13080 /* CredentialIdentities.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83C40AC98CFE2658C5CC3C1 /* CredentialIdentities.swift */; };
 		978641050F35A5545737DDE6 /* DatabaseSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D3D363C85EF86C5CABC4F8 /* DatabaseSettingsView.swift */; };
 		978E6413B84658530F977B28 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 458629EC686F175DE95DF79B /* InfoPlist.strings */; };
+		9AAE67C39396EF48E2CBAFFD /* ImportExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64CDCEA4C5A73AC86BAEC171 /* ImportExportView.swift */; };
 		9B93398BA9CDE6DA66889EF5 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0968AD119A2833C24721504C /* AppConfig.swift */; };
 		A19CA1BF13D1611F531D8F7D /* NewDatabaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EC7BCFD14209E6EC141A95 /* NewDatabaseView.swift */; };
 		A4B4CD3B8D4F69694C6EC028 /* Clipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B384BC7EA52E7359208A5DD0 /* Clipboard.swift */; };
@@ -102,6 +103,7 @@
 		5B61B36DC671F2D68D856FCB /* PasswordGeneratorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordGeneratorView.swift; sourceTree = "<group>"; };
 		6182BE72D5363660CF786064 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		623F19E0038A9BB94C725822 /* DatabaseLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseLibrary.swift; sourceTree = "<group>"; };
+		64CDCEA4C5A73AC86BAEC171 /* ImportExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportExportView.swift; sourceTree = "<group>"; };
 		667FAA72A8E610D193A0354B /* Icons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Icons.swift; sourceTree = "<group>"; };
 		728EDA90C03D862F3AA02CCC /* WebsiteIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebsiteIcons.swift; sourceTree = "<group>"; };
 		7661E98683D422524BE47A3C /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -230,6 +232,7 @@
 				FBB0E9C22C89E0FA4639CE9E /* EntryEditView.swift */,
 				BF02D70980AF0814309175B2 /* GroupView.swift */,
 				BEAB8BE6B80A5BC019C8DDD9 /* IconPickerView.swift */,
+				64CDCEA4C5A73AC86BAEC171 /* ImportExportView.swift */,
 				16EC7BCFD14209E6EC141A95 /* NewDatabaseView.swift */,
 				E872013DC6223493BEFAEF2A /* OTPSetupView.swift */,
 				5B61B36DC671F2D68D856FCB /* PasswordGeneratorView.swift */,
@@ -425,6 +428,7 @@
 				F9279A74BA7344CBD45B28C4 /* FileAccess.swift in Sources */,
 				CD8E1B16A6738C20FD2D67AD /* GroupView.swift in Sources */,
 				64F5BA2B91A184C7FB7E8719 /* IconPickerView.swift in Sources */,
+				9AAE67C39396EF48E2CBAFFD /* ImportExportView.swift in Sources */,
 				A86B41FC17C53BECB122F961 /* Icons.swift in Sources */,
 				A19CA1BF13D1611F531D8F7D /* NewDatabaseView.swift in Sources */,
 				FD4E6C2DF3393BD406B5B64C /* OTPSetupView.swift in Sources */,
