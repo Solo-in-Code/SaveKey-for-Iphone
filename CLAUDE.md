@@ -14,9 +14,9 @@ attached to the session with push access).
 | Project | Repository | What it is | Status |
 |---|---|---|---|
 | SaveKey for iPhone | [SaveKey-for-Iphone](https://github.com/Solo-in-Code/SaveKey-for-Iphone) | This repository. SwiftUI app. **The reference**: complete in every feature. | Released (v1.0.0, v1.1.0) |
-| SaveKey for Android | [SaveKey-for-Android](https://github.com/Solo-in-Code/SaveKey-for-Android) | Kotlin, Jetpack Compose. Owns the shared engine (`core/`). | Released (v1.0.0, v1.1.0) |
-| SaveKey for Desktop | [SaveKey-for-Desktop](https://github.com/Solo-in-Code/SaveKey-for-Desktop) | Kotlin and Compose for Desktop, with Android's engine. Linux first, then Windows and macOS. | Not released yet |
-| InLines | [InLines](https://github.com/Solo-in-Code/InLines) | Post-quantum, peer-to-peer sync of `.kdbx` files between your own devices (Rust core; Apple, Android, Linux, Windows apps). The SaveKey apps open the files it keeps in step. | Not finished yet |
+| SaveKey for Android | [SaveKey-for-Android](https://github.com/Solo-in-Code/SaveKey-for-Android) | Kotlin, Jetpack Compose. Owns the shared engine (`core/`). | Released (v1.0.0, v1.1.0, v1.2.0) |
+| SaveKey for Desktop | [SaveKey-for-Desktop](https://github.com/Solo-in-Code/SaveKey-for-Desktop) | Kotlin and Compose for Desktop, with Android's engine. Linux, Windows and macOS. | Released (v1.0.0, v1.0.1) |
+| InLines | [InLines](https://github.com/Solo-in-Code/InLines) | Post-quantum, peer-to-peer sync of `.kdbx` files between your own devices (Rust core; Apple, Android, Linux, Windows apps). The SaveKey apps open the files it keeps in step. | Released (v1.0.0) |
 
 **Parity rule.** SaveKey for iPhone is the reference. Android and Desktop follow it: same features,
 same behaviour, same words, same database files. Anything one of them is missing, can't have on its
@@ -56,6 +56,8 @@ to the one that asked (for example an engine change for Desktop is an issue in S
   Claude Code". It is merged when the owner says so, as in the other SaveKey repositories: a local
   `--no-ff` merge as Solo-in-Code, message "Merge pull request #N from Solo-in-Code/<branch>" with
   the PR title as the second paragraph, then the Tests workflow on main is checked.
+- **Status-only updates** (a released version in the family table or in the opening lines, and
+  nothing else) don't wait for "merge it": they are merged the same way once their checks pass.
 - **No personal details in the repository:** no personal name (code notices say "the SaveKey
   contributors", the logo's say "the SaveKey project"), no Apple team ID, real bundle ID or
   `xcuserdata`. Signing values live only in the owner's `SaveKey-Signing.xcconfig`, next to the
