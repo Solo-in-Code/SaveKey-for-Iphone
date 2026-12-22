@@ -135,9 +135,13 @@
 		DF4BF73A12468A44C56267B8 /* FileAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileAccess.swift; sourceTree = "<group>"; };
 		E05079C3899354DC7FB2C9FC /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E55DE1CC338F1438DD80FEEE /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
+		85A72952DE748E8228F13B0C /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/Localizable.strings; sourceTree = "<group>"; };
+		EC0895EFAE7E68A8E0CAFEC8 /* nn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nn; path = nn.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E83C40AC98CFE2658C5CC3C1 /* CredentialIdentities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialIdentities.swift; sourceTree = "<group>"; };
 		E872013DC6223493BEFAEF2A /* OTPSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPSetupView.swift; sourceTree = "<group>"; };
 		F467FC975F4EA14BC6BABFB5 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3C4F1ABDB77C4A641597A1D0 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		04DBDD2C197A3E4B40AE56B3 /* nn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nn; path = nn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		FA691E49D6935246CA6DDFA6 /* DatabaseSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseSession.swift; sourceTree = "<group>"; };
 		FBB0E9C22C89E0FA4639CE9E /* EntryEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryEditView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -347,6 +351,8 @@
 				es,
 				fr,
 				it,
+				nb,
+				nn,
 				"pt-BR",
 				"pt-PT",
 			);
@@ -465,6 +471,8 @@
 				7661E98683D422524BE47A3C /* es */,
 				A38F2EF02B600A1EACF14D5D /* fr */,
 				E55DE1CC338F1438DD80FEEE /* it */,
+				85A72952DE748E8228F13B0C /* nb */,
+				EC0895EFAE7E68A8E0CAFEC8 /* nn */,
 				C1818039EA72D6E346B7FF5F /* pt-BR */,
 				0858F30EF4AE797114633B9E /* pt-PT */,
 			);
@@ -479,6 +487,8 @@
 				E05079C3899354DC7FB2C9FC /* es */,
 				4548349A054AD04CB2E48440 /* fr */,
 				F467FC975F4EA14BC6BABFB5 /* it */,
+				3C4F1ABDB77C4A641597A1D0 /* nb */,
+				04DBDD2C197A3E4B40AE56B3 /* nn */,
 				A47CBFB22C5DC077577472F1 /* pt-BR */,
 				770F0DCA4EA0A7BC4EFE8EDE /* pt-PT */,
 			);

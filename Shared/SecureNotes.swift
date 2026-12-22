@@ -10,6 +10,7 @@ enum NotesFolder {
     static let names: Set<String> = [
         "notes", "note", "secure notes", "secure note", "notas", "nota", "notas seguras",
         "notizen", "notiz", "sichere notizen", "note sicure", "notes sécurisées",
+        "notater", "notat", "sikre notater", "sikre notat",
     ]
     /// Name given to the folder when SaveKey creates it, in the app's language.
     static var defaultName: String { String(localized: "Notes") }

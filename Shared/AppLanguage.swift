@@ -6,7 +6,7 @@ import Foundation
 /// SaveKey › Language), so the two always agree. A new choice applies the next time SaveKey starts.
 enum AppLanguage {
     /// Translations included in the app (the .lproj folder names), in the order they are listed.
-    static let supported = ["en", "de", "es", "fr", "it", "pt-BR", "pt-PT"]
+    static let supported = ["en", "de", "es", "fr", "it", "nb", "nn", "pt-BR", "pt-PT"]
 
     private static let appleLanguagesKey = "AppleLanguages"
     /// Copy of the choice in the shared app-group defaults, so the AutoFill extension can follow it.
@@ -40,6 +40,7 @@ enum AppLanguage {
             let region = parts.dropFirst().first { $0.count == 2 }?.uppercased()
             return region == nil || region == "BR" ? "pt-BR" : "pt-PT"
         }
+        if language == "no" { return "nb" } // "Norwegian" without saying which: Bokmål, as iOS itself does.
         return supported.contains(language) ? language : nil
     }
 

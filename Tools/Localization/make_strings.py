@@ -5,6 +5,8 @@
 Each strings_*.py file calls K(english, de=..., es=..., fr=..., it=..., br=..., pt=...). The English text is
 the key, exactly as written in the Swift code (interpolations become %@ for text and %lld for numbers).
 `br` is Portuguese (Brazil); `pt` is Portuguese (Portugal) and defaults to `br` when it is the same.
+Norwegian is in nordic.py, for every text: N(english, nb, nn). Those tables are separate because SaveKey for
+Android copies strings_*.py and has its own Norwegian.
 Use positional placeholders (%1$@, %2$lld) when a translation has more than one.
 
 Writes Shared/Localization/<language>.lproj/Localizable.strings and InfoPlist.strings, used by the app
@@ -16,7 +18,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "Shared" / "Localization"
-LANGS = ["de", "es", "fr", "it", "pt-BR", "pt-PT"]
+LANGS = ["de", "es", "fr", "it", "nb", "nn", "pt-BR", "pt-PT"]
 
 STRINGS: dict[str, dict[str, str]] = {}
 INFO_PLIST: dict[str, dict[str, str]] = {}
@@ -36,9 +38,21 @@ def INFO(plist_key, english, de, es, fr, it, br, pt=None):
     INFO_PLIST[plist_key] = _entry(english, de, es, fr, it, br, pt)
 
 
+def _norwegian(table, key, nb, nn):
+    if key not in table:
+        sys.exit(f"nordic.py: no such text: {key!r}")
+    if "nb" in table[key]:
+        sys.exit(f"nordic.py: duplicate key: {key!r}")
+    table[key].update(nb=nb, nn=nn)
+
+
 def load():
     for table in sorted(HERE.glob("strings_*.py")):
         exec(compile(table.read_text(), str(table), "exec"), {"K": K, "INFO": INFO})
+    exec(compile((HERE / "nordic.py").read_text(), "nordic.py", "exec"), {
+        "N": lambda key, nb, nn: _norwegian(STRINGS, key, nb, nn),
+        "NI": lambda key, nb, nn: _norwegian(INFO_PLIST, key, nb, nn),
+    })
 
 
 PLACEHOLDER = re.compile(r"%(?:(\d+)\$)?(@|lld|d|%)")
@@ -59,7 +73,8 @@ def placeholders(text):
 
 
 def check():
-    problems = []
+    problems = [f"no Norwegian in nordic.py for {key!r}"
+                for table in (STRINGS, INFO_PLIST) for key, values in table.items() if "nb" not in values]
     for key, values in STRINGS.items():
         want = placeholders(key)
         for lang, value in values.items():

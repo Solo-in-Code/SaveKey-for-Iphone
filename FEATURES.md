@@ -21,8 +21,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | Browsing | Nested groups, search (all fields), sorting | ✅ | ✅ | ✅ |
 | | Custom icons, expired-entry markers | ✅ | ✅ | ✅ |
 | Appearance | Automatic / Light / Dark, logo colours for icons | ✅ | ✅ | ✅ |
-| Languages | en, de, es, fr, it, pt-BR, pt-PT; choose in Settings | ✅ | ✅ | ✅ |
-| | Norwegian (Bokmål, Nynorsk) | ❌ | ⭐ | ⭐ |
+| Languages | en, de, es, fr, it, nb, nn, pt-BR, pt-PT; choose in Settings | ✅ | ✅ | ✅ |
 | Website icons | Optional site logos, off by default, fetched directly over HTTPS | ✅ | ✅ (the only use of Android's internet permission) | ✅ (post-quantum TLS: X25519MLKEM768) |
 | Entries | Copy with auto-clearing clipboard | ✅ | ✅ | ✅ |
 | | Reveal with colour-coded characters | ✅ | ✅ | ✅ |
