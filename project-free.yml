@@ -19,8 +19,8 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.2"
+    CURRENT_PROJECT_VERSION: "3"
     CODE_SIGN_STYLE: Automatic
     APP_GROUP_ID: group.$(BUNDLE_ID_BASE)
     KEYCHAIN_GROUP: $(AppIdentifierPrefix)$(BUNDLE_ID_BASE).shared
