@@ -222,6 +222,7 @@ final class DatabaseLibrary: ObservableObject {
     func remove(_ ref: DatabaseReference) {
         references.removeAll { $0.id == ref.id }
         BiometricKeyStore.delete(for: ref.id)
+        DatabaseBackups.remove(for: ref.id)
         persist()
     }
 

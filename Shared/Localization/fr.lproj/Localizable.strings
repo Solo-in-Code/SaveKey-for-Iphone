@@ -315,6 +315,7 @@
 "Saved in “%@”" = "Destination : « %@ »";
 "SaveKey" = "SaveKey";
 "SaveKey AutoFill is on" = "Le remplissage automatique SaveKey est activé";
+"SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@" = "SaveKey n'a pas pu conserver une copie de la version précédente, donc rien n'a été enregistré : %@";
 "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty." = "SaveKey est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la GNU Affero General Public License, version 3 ou (à votre choix) toute version ultérieure. Il est fourni sans aucune garantie.";
 "SaveKey now follows “%@” in “%@”" = "SaveKey suit désormais « %1$@ » dans « %2$@ »";
 "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps." = "SaveKey lit et écrit des bases KeePass standard (KDBX 3.1 et 4.x), compatibles avec KeePass, KeePassXC, KeePassDX et les autres apps KeePass.";
@@ -365,6 +366,8 @@
 "The database header is invalid: %@." = "L'en-tête de la base de données n'est pas valide : %@.";
 "The database is corrupted: %@." = "La base de données est endommagée : %@.";
 "The file could not be accessed. Try opening it again from Files." = "Impossible d'accéder au fichier. Rouvrez-le depuis Fichiers.";
+"The file didn’t read back as written, so SaveKey put the previous version back." = "Le fichier ne s'est pas relu tel qu'il a été écrit : SaveKey a donc remis la version précédente.";
+"The file didn’t read back as written." = "Le fichier ne s'est pas relu tel qu'il a été écrit.";
 "The file was changed by another app or device, but SaveKey couldn’t read the new version: %@" = "Le fichier a été modifié par une autre app ou un autre appareil, mais SaveKey n'a pas pu lire la nouvelle version : %@";
 "The file was replaced by a new copy" = "Le fichier a été remplacé par une nouvelle copie";
 "The file was saved elsewhere with a different password or key file. Lock the database and unlock it with the new one to see the latest version." = "Le fichier a été enregistré ailleurs avec un autre mot de passe ou un autre fichier clé. Verrouillez la base de données et déverrouillez-la avec le nouveau pour voir la dernière version.";
