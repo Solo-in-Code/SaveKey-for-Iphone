@@ -87,13 +87,6 @@ K("SaveKey doesn’t recognise this file. In the other password manager, export 
   "SaveKey non riconosce questo file. Nell'altro gestore di password, esporta come CSV o come JSON non cifrato.",
   "O SaveKey não reconhece este arquivo. No outro gerenciador de senhas, exporte como CSV ou como JSON sem criptografia.",
   "O SaveKey não reconhece este ficheiro. No outro gestor de palavras-passe, exporte como CSV ou como JSON sem encriptação.")
-K("This export is encrypted. Export again without encryption, import that file, then delete it.",
-  "Dieser Export ist verschlüsselt. Exportiere noch einmal ohne Verschlüsselung, importiere diese Datei und lösche sie danach.",
-  "Esta exportación está cifrada. Exporta de nuevo sin cifrado, importa ese archivo y luego bórralo.",
-  "Cet export est chiffré. Exportez à nouveau sans chiffrement, importez ce fichier, puis supprimez-le.",
-  "Questa esportazione è cifrata. Esporta di nuovo senza cifratura, importa quel file e poi eliminalo.",
-  "Esta exportação está criptografada. Exporte de novo sem criptografia, importe esse arquivo e depois apague-o.",
-  "Esta exportação está encriptada. Exporte de novo sem encriptação, importe esse ficheiro e depois apague-o.")
 K("This file has no entries.",
   "Diese Datei enthält keine Einträge.",
   "Este archivo no tiene entradas.",

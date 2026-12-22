@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import Foundation
 
-/// Reads other password managers' export files: Bitwarden (unencrypted JSON, CSV), Apple Passwords and
+/// Reads other password managers' export files: Bitwarden (JSON, also with a password, and CSV), Apple Passwords and
 /// Safari (CSV, or the ZIP that Safari makes), Chrome, Edge, Brave, Firefox, 1Password, LastPass and
 /// Proton Pass (CSV), and any CSV with a password column. The format is recognised from the file itself.
 /// Behaves like SaveKey for Desktop's import.
@@ -57,16 +57,27 @@ public enum PasswordImport {
         public var items: [Item]
         /// Passkeys in the file. SaveKey can't use them, so they aren't imported: the app says so.
         public var passkeyCount = 0
+        /// The app that handed over its entries itself (see CredentialExchange), instead of a file.
+        public var appName: String?
+
+        public var sourceName: String { appName ?? source.displayName }
     }
 
     public enum ImportError: LocalizedError, Equatable {
         case unknownFormat, encrypted, empty
+        /// Protected with a password: read it again with one.
+        case passwordNeeded
+        case wrongPassword
+        case damaged
 
         public var errorDescription: String? {
             switch self {
             case .unknownFormat: return localized("SaveKey doesn’t recognise this file. In the other password manager, export as CSV or as unencrypted JSON.")
-            case .encrypted: return localized("This export is encrypted. Export again without encryption, import that file, then delete it.")
+            case .encrypted: return localized("This export only opens in the account it comes from. Export again with a password of your own (“Password protected”) or without encryption.")
             case .empty: return localized("This file has no entries.")
+            case .passwordNeeded: return localized("This export is protected with a password. Enter the password it was exported with.")
+            case .wrongPassword: return localized("That password doesn’t open this export. Try again.")
+            case .damaged: return localized("This export is damaged: its contents were changed after it was made.")
             }
         }
     }
@@ -74,17 +85,18 @@ public enum PasswordImport {
     /// Larger files are not password exports.
     public static let maximumSize = 100 * 1024 * 1024
 
-    public static func read(_ data: Data) throws -> Result {
+    /// `password` is for Bitwarden's password-protected JSON; without it, that file throws `passwordNeeded`.
+    public static func read(_ data: Data, password: String? = nil) throws -> Result {
         guard data.count <= maximumSize else { throw ImportError.unknownFormat }
-        let result = ZipReader.isZip(data) ? try readZip(data) : try readText(data)
+        let result = ZipReader.isZip(data) ? try readZip(data) : try readText(data, password: password)
         guard !result.items.isEmpty else { throw ImportError.empty }
         return result
     }
 
-    private static func readText(_ data: Data) throws -> Result {
+    private static func readText(_ data: Data, password: String? = nil) throws -> Result {
         guard let text = decode(data) else { throw ImportError.unknownFormat }
         let start = text.unicodeScalars.first { !CharacterSet.whitespacesAndNewlines.contains($0) }
-        return start == "{" || start == "[" ? try readJSON(Data(text.utf8)) : try readCSV(text)
+        return start == "{" || start == "[" ? try readJSON(Data(text.utf8), password: password) : try readCSV(text)
     }
 
     /// UTF-8, or UTF-16 with a byte order mark (a CSV saved again by a spreadsheet).
@@ -133,14 +145,20 @@ public enum PasswordImport {
 
     // MARK: JSON
 
-    private typealias Object = [String: Any]
+    typealias Object = [String: Any]
 
-    private static func readJSON(_ data: Data) throws -> Result {
+    private static func readJSON(_ data: Data, password: String?) throws -> Result {
         guard let root = (try? JSONSerialization.jsonObject(with: data)) as? Object else { throw ImportError.unknownFormat }
         if let cards = root["payment_cards"] as? [Any] {
             return Result(source: .apple, items: cards.compactMap { $0 as? Object }.map(safariCard))
         }
-        if root["encrypted"] as? Bool == true || root["passwordProtected"] as? Bool == true { throw ImportError.encrypted }
+        if root["encrypted"] as? Bool == true {
+            guard root["passwordProtected"] as? Bool == true else { throw ImportError.encrypted }
+            guard let password else { throw ImportError.passwordNeeded }
+            let json = try BitwardenEncryptedFile.open(root, password: password)
+            // Not again with the password: a file inside a file isn't a Bitwarden export.
+            do { return try readJSON(json, password: nil) } catch ImportError.passwordNeeded { throw ImportError.damaged }
+        }
         guard let items = root["items"] as? [Any] else { throw ImportError.unknownFormat }
 
         // Organisation exports have collections instead of folders.
@@ -158,7 +176,7 @@ public enum PasswordImport {
         return result
     }
 
-    private static func string(_ object: Object, _ key: String) -> String {
+    static func string(_ object: Object, _ key: String) -> String {
         if let text = object[key] as? String { return text }
         if let number = object[key] as? NSNumber { return number.stringValue }
         return ""
@@ -221,7 +239,7 @@ public enum PasswordImport {
     }
 
     /// Order of the known details; JSON objects have none in Swift.
-    private static let detailOrder = [
+    static let detailOrder = [
         "title", "firstName", "middleName", "lastName", "givenName", "surname", "fullName", "company", "email", "phone",
         "address1", "address2", "address3", "city", "state", "postalCode", "country", "ssn",
         "bankName", "nameOnAccount", "accountType", "accountNumber", "routingNumber", "branchNumber", "pin",
@@ -251,7 +269,7 @@ public enum PasswordImport {
     }
 
     /// "firstName" → "First name".
-    private static func label(_ key: String) -> String {
+    static func label(_ key: String) -> String {
         switch key {
         case "ssn": return "SSN"
         case "iban": return "IBAN"
@@ -438,7 +456,7 @@ public enum PasswordImport {
 
     // MARK: Values
 
-    private static func setCard(of item: inout Item, holder: String, number: String, brand: String = "",
+    static func setCard(of item: inout Item, holder: String, number: String, brand: String = "",
                                 month: String, year: String, expiryText: String? = nil, cvv: String = "", pin: String = "") {
         var card = PaymentCard()
         card.holder = holder

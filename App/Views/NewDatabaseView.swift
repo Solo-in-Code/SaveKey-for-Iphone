@@ -37,7 +37,7 @@ struct NewDatabaseView: View {
                 Group {
                     if let imported {
                         Section {
-                            Text("\(imported.result.items.count) entries from \(imported.result.source.displayName) go into this new database, with its folders as groups.")
+                            Text("\(imported.result.items.count) entries from \(imported.result.sourceName) go into this new database, with its folders as groups.")
                         } header: {
                             Text("Import")
                         } footer: {

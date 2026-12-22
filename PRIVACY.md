@@ -36,9 +36,11 @@ storage or sync service you choose, under that service's own privacy policy.
   addresses of your entries are given to iOS, on your iPhone, so the keyboard can suggest them.
   Passwords are not.
 
-An export is the one file SaveKey writes without encryption, only when you ask for it and after a
-warning. Where it goes and when it is deleted is up to you. Importing another password manager's export
-happens on the iPhone; SaveKey doesn't keep or change that file.
+An export is the one file SaveKey can write without encryption, only when you ask for it and after a
+warning; you can also protect it with a password. Where it goes and when it is deleted is up to you. With
+"Export to another app", iOS hands your entries to the password manager you choose, on the iPhone and
+without a file. Importing another password manager's export happens on the iPhone; SaveKey doesn't keep or
+change that file.
 
 ## The internet
 

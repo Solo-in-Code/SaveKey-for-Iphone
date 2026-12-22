@@ -55,6 +55,7 @@
 		E68A5D9C60CBCB45A50809EF /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 026C654D81D9F2E52075C3FF /* Localizable.strings */; };
 		E8E8FE8A1D811EC2ED3FE175 /* CredentialIdentities.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83C40AC98CFE2658C5CC3C1 /* CredentialIdentities.swift */; };
 		EC6ECF5C85E1CE9BAA44A9A4 /* PaymentCardViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B09DF1930E630386AF4D5FD9 /* PaymentCardViews.swift */; };
+		F0164813ADE41F1017C55C2E /* CredentialExchange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A84500F4EAD6208DA9F919 /* CredentialExchange.swift */; };
 		F2F8C801BA84F529DE457C6B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CA5B9C1B2E26EF9CDDD93D99 /* Assets.xcassets */; };
 		F6FE5F2A40BAD07FE73C4A98 /* BiometricKeyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A64FBBDFE6C832606544826 /* BiometricKeyStore.swift */; };
 		F9279A74BA7344CBD45B28C4 /* FileAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4BF73A12468A44C56267B8 /* FileAccess.swift */; };
@@ -89,6 +90,7 @@
 /* Begin PBXFileReference section */
 		0858F30EF4AE797114633B9E /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		0968AD119A2833C24721504C /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		12A84500F4EAD6208DA9F919 /* CredentialExchange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialExchange.swift; sourceTree = "<group>"; };
 		13AC5CA21AD99EB4505AFB32 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		16EC7BCFD14209E6EC141A95 /* NewDatabaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDatabaseView.swift; sourceTree = "<group>"; };
 		21C5FC35F6DA5694D469EF3F /* UnlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockView.swift; sourceTree = "<group>"; };
@@ -246,6 +248,7 @@
 			children = (
 				CC41E033617DE2854808F145 /* Views */,
 				CA5B9C1B2E26EF9CDDD93D99 /* Assets.xcassets */,
+				12A84500F4EAD6208DA9F919 /* CredentialExchange.swift */,
 				AC84A1EF860D9A71F6D7A120 /* SaveKeyApp.swift */,
 			);
 			path = App;
@@ -434,6 +437,7 @@
 				FD4E6C2DF3393BD406B5B64C /* OTPSetupView.swift in Sources */,
 				4095FE437CCFEE9F3FF1D30F /* PasswordGeneratorView.swift in Sources */,
 				EC6ECF5C85E1CE9BAA44A9A4 /* PaymentCardViews.swift in Sources */,
+				F0164813ADE41F1017C55C2E /* CredentialExchange.swift in Sources */,
 				ACD5DD2B70AE1BF9E0099B89 /* SaveKeyApp.swift in Sources */,
 				136B7778997D87024FA1BAA7 /* SecureNotes.swift in Sources */,
 				D2BCE8B9AAAF975E757D2775 /* Theme.swift in Sources */,

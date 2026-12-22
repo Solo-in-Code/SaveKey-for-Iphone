@@ -18,8 +18,7 @@ struct DatabaseListView: View {
     @State private var removing: DatabaseReference?
     @State private var importError: String?
     /// Another password manager's export, for a new database.
-    @State private var imported: ImportedPasswords?
-    @State private var passwordImportError: String?
+    @StateObject private var passwords = PasswordFileReader()
 
     /// What the (single) file importer is choosing.
     private enum ImportTarget {
@@ -42,19 +41,21 @@ struct DatabaseListView: View {
                     databaseList
                 }
             }
-            .sheet(item: $imported) { passwords in
-                NewDatabaseView(imported: passwords) { session in
-                    imported = nil
+            .sheet(item: $passwords.found) { found in
+                NewDatabaseView(imported: found) { session in
+                    passwords.found = nil
                     appState.session = session
                 }
                 .environmentObject(library)
                 .environmentObject(settings)
             }
-            .alert("Import", isPresented: Binding(get: { passwordImportError != nil },
-                                                  set: { if !$0 { passwordImportError = nil } })) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(verbatim: passwordImportError ?? "")
+            .passwordFileAlerts(passwords)
+            .onReceive(appState.$received) { received in
+                // Entries from another app, and no database to add them to yet: they start one.
+                guard let received, library.references.isEmpty else { return }
+                passwords.found = received
+                // Not at once: this runs just before the new value is stored, which would undo it.
+                Task { appState.received = nil }
             }
             .navigationTitle("Databases")
             .toolbar {
@@ -108,7 +109,7 @@ struct DatabaseListView: View {
                 case .database: importDatabase(url)
                 case .folder: openFolder(url, following: nil)
                 case .follow(let ref): openFolder(url, following: ref)
-                case .passwords: importPasswords(url)
+                case .passwords: passwords.read(url)
                 }
             case .failure(let error):
                 importError = error.localizedDescription
@@ -184,6 +185,18 @@ struct DatabaseListView: View {
     private var databaseList: some View {
         List {
             Group {
+                if let received = appState.received {
+                    Section {
+                        Text("\(received.result.items.count) entries from \(received.result.sourceName) are waiting. Unlock the database to add them to, or create a new one with them.")
+                        Button("Create new database") {
+                            appState.received = nil
+                            passwords.found = received
+                        }
+                        Button("Don’t import them", role: .destructive) { appState.received = nil }
+                    } header: {
+                        Text("Import")
+                    }
+                }
                 Section {
                     ForEach(library.references) { ref in
                         Button {
@@ -326,16 +339,6 @@ struct DatabaseListView: View {
             }
         } catch {
             importError = error.localizedDescription
-        }
-    }
-
-    private func importPasswords(_ url: URL) {
-        Task {
-            do {
-                imported = try await ImportedPasswords.read(url)
-            } catch {
-                passwordImportError = error.localizedDescription
-            }
         }
     }
 

@@ -100,7 +100,7 @@ INT_EXPRS = {
     "draft.parallelism", "settings.passwordOptions.length", "settings.passphraseOptions.wordCount",
     "counter", "period", "otp.digits", "otp.period", "Int(bits)", "Int(s)", "remaining",
     "entry.history.count", "group.allEntries.count", "$0",
-    "count", "exported.count", "imported.result.items.count", "result.passkeyCount",
+    "count", "exported.count", "imported.result.items.count", "result.passkeyCount", "received.result.items.count",
 }
 
 def interp_to_spec(content, ints_seen):
