@@ -218,7 +218,7 @@ struct GroupView: View {
             if searchText.isEmpty && isEmptyGroup { emptyState }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle(isRoot ? session.displayName : group.name)
+        .navigationTitle(isRoot ? session.displayName : db.shownName(of: group))
         .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: isRoot ? .always : .automatic),
                     prompt: "Search all entries")
         .autocorrectionDisabled()
@@ -302,22 +302,27 @@ struct GroupView: View {
                     NavigationLink {
                         GroupView(group: child)
                     } label: {
-                        GroupRow(group: child, customIcon: session.customIcon(child.customIconUUID))
+                        GroupRow(group: child, name: db.shownName(of: child), customIcon: session.customIcon(child.customIconUUID))
                     }
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         if canEdit {
                             Button(role: .destructive) { pendingDeletion = .group(child) } label: {
                                 Label("Delete", systemImage: "trash")
                             }
-                            Button { editingGroup = child } label: {
-                                Label("Edit", systemImage: "pencil")
+                            // Its name wouldn't change on screen: the Recycle Bin is shown in the app's language.
+                            if child !== db.recycleBin {
+                                Button { editingGroup = child } label: {
+                                    Label("Edit", systemImage: "pencil")
+                                }
+                                .tint(.orange)
                             }
-                            .tint(.orange)
                         }
                     }
                     .contextMenu {
                         if canEdit {
-                            Button { editingGroup = child } label: { Label("Edit group", systemImage: "pencil") }
+                            if child !== db.recycleBin {
+                                Button { editingGroup = child } label: { Label("Edit group", systemImage: "pencil") }
+                            }
                             Button { moving = .group(child) } label: { Label("Move…", systemImage: "folder") }
                             Button(role: .destructive) { pendingDeletion = .group(child) } label: {
                                 Label("Delete", systemImage: "trash")
@@ -538,7 +543,7 @@ struct GroupView: View {
     private var deletionTitle: String {
         switch pendingDeletion {
         case .entry(let e)?: return String(localized: "Delete “\(e.title)”?")
-        case .group(let g)?: return String(localized: "Delete group “\(g.name)”?")
+        case .group(let g)?: return String(localized: "Delete group “\(db.shownName(of: g))”?")
         case nil: return ""
         }
     }
@@ -562,12 +567,13 @@ struct GroupView: View {
 
 struct GroupRow: View {
     let group: KPGroup
+    let name: String
     var customIcon: CustomIcon?
 
     var body: some View {
         HStack(spacing: 12) {
             KeePassIconView(iconID: group.iconID, customIcon: customIcon, size: 34, isGroup: true)
-            Text(group.name.isEmpty ? String(localized: "(unnamed)") : group.name)
+            Text(name.isEmpty ? String(localized: "(unnamed)") : name)
                 .lineLimit(1)
             Spacer()
             Text("\(group.allEntries.count)")
@@ -623,7 +629,7 @@ struct MoveView: View {
                     HStack(spacing: 10) {
                         KeePassIconView(iconID: row.group.iconID, customIcon: session.customIcon(row.group.customIconUUID),
                                         size: 28, isGroup: true)
-                        Text(row.depth == 0 ? session.displayName : row.group.name)
+                        Text(row.depth == 0 ? session.displayName : session.database.shownName(of: row.group))
                             .foregroundStyle(isValid(row.group) ? .primary : .secondary)
                     }
                     .padding(.leading, CGFloat(row.depth) * 18)

@@ -33,9 +33,10 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | | Attachments (preview, share/save, add, remove) | ✅ Quick Look | ✅ open, share, save | ✅ open in its app, save to…; no preview |
 | | Full history with restore | ✅ | ✅ | ✅ |
 | One-time passwords | TOTP (SHA-1/256/512), HOTP, Steam; live countdown | ✅ | ✅ | ✅ |
-| | Set up by QR, `otpauth://` link or by hand | ✅ camera | ✅ camera, picture | ✅ picture (screenshot), link, by hand |
+| | Set up by QR, `otpauth://` link or by hand | ✅ camera, picture | ✅ camera, picture | ✅ picture (screenshot), link, by hand |
 | | Reads KeePassXC, KeePass 2.47+, legacy KeePassXC, KeeOtp formats | ✅ | ✅ (engine) | ✅ (engine) |
 | Editing | Create, edit, delete entries and groups; Recycle Bin | ✅ | ✅ | ✅ |
+| | Recycle Bin shown in the app's language, whatever the file calls it | ✅ | ❌ | ✅ |
 | | Group notes and "Include in search" | ✅ | ✅ | ✅ |
 | | Duplicate entries | ✅ | ✅ | ✅ |
 | | Move entries and groups | ✅ | ✅ | ✅ |

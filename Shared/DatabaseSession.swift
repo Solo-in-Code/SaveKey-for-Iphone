@@ -559,6 +559,25 @@ final class DatabaseSession: ObservableObject, Identifiable {
     func historyLimits() -> (Int, Int) { (database.meta.historyMaxItems, database.meta.historyMaxSize) }
 }
 
+extension Database {
+    /// The name to show for a group. The Recycle Bin is named in the language of whoever made the database
+    /// ("Papierkorb", "Corbeille" …), so it is shown under SaveKey's own word instead; the file keeps its name.
+    func shownName(of group: KPGroup) -> String {
+        group === recycleBin ? String(localized: "Recycle Bin") : group.name
+    }
+
+    /// Where an entry is, as `KPEntry.path`, with the names SaveKey shows.
+    func shownPath(of entry: KPEntry) -> String {
+        var names: [String] = []
+        var next = entry.parent
+        while let group = next, group.parent != nil {
+            names.insert(shownName(of: group), at: 0)
+            next = group.parent
+        }
+        return names.joined(separator: " / ")
+    }
+}
+
 extension View {
     /// Pauses merging changes from elsewhere while this editor is on screen.
     func pausesFileSync(_ session: DatabaseSession) -> some View {
