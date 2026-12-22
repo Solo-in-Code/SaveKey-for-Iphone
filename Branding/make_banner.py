@@ -57,7 +57,7 @@ LINE_SIZE = 0.136    # the font size of the line under the logo
 LINE_GAP = 0.2       # from the bottom of the fingerprint to the top of the capitals in that line
 
 RIGHTS = ("SaveKey logo. Copyright (C) 2026 the SaveKey project. All rights reserved. Not covered by the GNU AGPL; "
-          "see Branding/README.md at https://github.com/Solo-in-Code/SaveKey")
+          "see Branding/README.md at https://github.com/Solo-in-Code/SaveKey-for-Iphone")
 
 
 def num(x, places=2):
