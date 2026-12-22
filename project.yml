@@ -17,8 +17,8 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.2"
+    CURRENT_PROJECT_VERSION: "3"
     CODE_SIGN_STYLE: Automatic
     APP_GROUP_ID: group.$(BUNDLE_ID_BASE)
     KEYCHAIN_GROUP: $(AppIdentifierPrefix)$(BUNDLE_ID_BASE).shared
@@ -68,7 +68,7 @@ targets:
         NSPhotoLibraryUsageDescription: Choose an image to use as a custom entry icon.
         # Translations included (Shared/Localization). Users can pick SaveKey's language in the app's settings
         # or in iPhone Settings › Apps › SaveKey › Language, which is shown even with one iPhone language.
-        CFBundleLocalizations: [en, de, es, fr, it, pt-BR, pt-PT]
+        CFBundleLocalizations: [en, de, es, fr, it, nb, nn, pt-BR, pt-PT]
         UIPrefersShowingLanguageSettings: true
         KCAppGroupIdentifier: $(APP_GROUP_ID)
         KCKeychainAccessGroup: $(KEYCHAIN_GROUP)
@@ -118,7 +118,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSFaceIDUsageDescription: SaveKey uses Face ID to unlock your password databases.
-        CFBundleLocalizations: [en, de, es, fr, it, pt-BR, pt-PT]
+        CFBundleLocalizations: [en, de, es, fr, it, nb, nn, pt-BR, pt-PT]
         KCAppGroupIdentifier: $(APP_GROUP_ID)
         KCKeychainAccessGroup: $(KEYCHAIN_GROUP)
         NSExtension:

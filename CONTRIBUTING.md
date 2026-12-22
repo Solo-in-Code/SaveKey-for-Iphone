@@ -41,7 +41,8 @@ SwiftUI app itself needs Xcode, so please build and try your change on an iPhone
 
 Translations live in the tables in `Tools/Localization/strings_*.py`, one line per text:
 `K(english, de, es, fr, it, pt_BR, pt_PT)` (the last one may be left out when it is the same as
-Brazilian Portuguese). Don't edit the `.strings` files by hand; after changing a table, run:
+Brazilian Portuguese). Norwegian is in `Tools/Localization/nordic.py`, also one line per text:
+`N(english, bokmål, nynorsk)`. Don't edit the `.strings` files by hand; after changing a table, run:
 
 ```
 python3 Tools/Localization/make_strings.py          # writes Shared/Localization, checks placeholders
@@ -49,7 +50,7 @@ python3 Tools/Localization/check_translations.py    # shows texts that still nee
 ```
 
 Corrections from native speakers are especially welcome: the current translations have not been
-reviewed by native speakers yet. Adding a language means adding it to `make_strings.py`,
+reviewed by native speakers yet. Adding a language means adding it to `make_strings.py` with a table like `nordic.py`, to
 `AppLanguage.supported` in `Shared/AppLanguage.swift`, and `CFBundleLocalizations` in both
 project files.
 

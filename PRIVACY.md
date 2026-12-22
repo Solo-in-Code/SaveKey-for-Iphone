@@ -58,7 +58,8 @@ Nothing else in SaveKey uses the internet.
 - **Camera:** used only when you scan a payment card or a one-time password QR code. The images are
   processed on your iPhone. Card photos are kept only if you choose to save them, inside your
   encrypted database.
-- **Photos:** only images you pick yourself, for an entry icon or a payment card.
+- **Photos:** only images you pick yourself, for an entry icon, a payment card or a one-time password QR
+  code. A picture of a QR code is read on your iPhone and not kept.
 - **Face ID and Touch ID:** handled by iOS. SaveKey never sees your face or fingerprint data.
 - **Clipboard:** passwords you copy stay on this iPhone (they are not shared with your other
   devices) and are removed after the time you choose in Settings (one minute by default).
@@ -75,10 +76,10 @@ SaveKey collects no data from anyone, including children.
 
 ## Changes to this policy
 
-Changes are published in the [SaveKey source repository](https://github.com/Solo-in-Code/SaveKey), where every earlier version of
-this policy stays visible in its [history](https://github.com/Solo-in-Code/SaveKey/commits/main/PRIVACY.md).
+Changes are published in the [SaveKey source repository](https://github.com/Solo-in-Code/SaveKey-for-Iphone), where every earlier version of
+this policy stays visible in its [history](https://github.com/Solo-in-Code/SaveKey-for-Iphone/commits/main/PRIVACY.md).
 
 ## Questions
 
-Open an issue at <https://github.com/Solo-in-Code/SaveKey/issues>. For security problems, follow [SECURITY.md](SECURITY.md)
+Open an issue at <https://github.com/Solo-in-Code/SaveKey-for-Iphone/issues>. For security problems, follow [SECURITY.md](SECURITY.md)
 instead.

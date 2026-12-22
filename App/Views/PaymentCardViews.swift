@@ -14,6 +14,7 @@ enum CardFolder {
         "banking", "homebanking", "home banking", "bank", "banks", "banco", "bancos", "finance", "finances",
         "finanças", "financas", "cards", "cartões", "cartoes", "banken", "finanzen", "karten", "banca",
         "banche", "finanza", "carte", "banque", "banques", "cartes", "finanzas", "tarjetas",
+        "økonomi", "kort", "bankkort",
     ]
     /// Name given to the folder when SaveKey creates it, in the app's language.
     static var defaultName: String { String(localized: "Banking") }

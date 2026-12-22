@@ -79,6 +79,7 @@
 "Characters" = "Caracteres";
 "Check the card number" = "Verifique o número do cartão";
 "Choose" = "Escolher";
+"Choose a picture of a QR code" = "Escolher uma imagem de um código QR";
 "Choose database" = "Escolher banco de dados";
 "Choose folder…" = "Escolher pasta…";
 "Choose icon" = "Escolher ícone";
@@ -274,6 +275,7 @@
 "No key file" = "Nenhum arquivo de chave";
 "No matching entries" = "Nenhuma entrada encontrada";
 "No notes yet" = "Nenhuma nota ainda";
+"No one-time-password QR code was found in that picture." = "Nenhum código QR de senha de uso único foi encontrado nessa imagem.";
 "Not downloaded" = "Não baixado";
 "Not found: %@." = "Não encontrado: %@.";
 "Not now" = "Agora não";

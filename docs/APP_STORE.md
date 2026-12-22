@@ -27,11 +27,11 @@ Check Apple's current rules when the time comes; they change.
   ([CONTRIBUTING.md](../CONTRIBUTING.md) and the pull request template).
 - Settings › License already links to the source code and to the privacy policy
   (`AppConfig.sourceCodeURL` and `AppConfig.privacyPolicyURL` in `Shared/AppConfig.swift`). Link to
-  the source code (<https://github.com/Solo-in-Code/SaveKey>) in the App Store description too.
+  the source code (<https://github.com/Solo-in-Code/SaveKey-for-Iphone>) in the App Store description too.
 
 ## Privacy
 
-- **Privacy policy URL:** required for every app. Use <https://github.com/Solo-in-Code/SaveKey/blob/main/PRIVACY.md>; the app
+- **Privacy policy URL:** required for every app. Use <https://github.com/Solo-in-Code/SaveKey-for-Iphone/blob/main/PRIVACY.md>; the app
   already links to it in Settings › License.
 - **App Privacy questions** in App Store Connect: SaveKey collects no data, so the answer is
   "Data Not Collected". Website icons are requested straight from each website, as a browser

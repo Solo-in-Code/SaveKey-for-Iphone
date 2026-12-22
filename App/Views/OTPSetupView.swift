@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import SwiftUI
 import AVFoundation
+import CoreImage
+import PhotosUI
+import Vision
 import KeePassCore
 
 struct OTPSetupView: View {
@@ -25,6 +28,7 @@ struct OTPSetupView: View {
     @State private var issuer = ""
     @State private var account = ""
     @State private var showScanner = false
+    @State private var photoItem: PhotosPickerItem?
     @State private var message: String?
     @State private var loaded = false
 
@@ -49,6 +53,9 @@ struct OTPSetupView: View {
                             showScanner = true
                         } label: {
                             Label("Scan QR code", systemImage: "qrcode.viewfinder")
+                        }
+                        PhotosPicker(selection: $photoItem, matching: .images) {
+                            Label("Choose a picture of a QR code", systemImage: "photo")
                         }
                         Button {
                             pasteURI()
@@ -115,6 +122,10 @@ struct OTPSetupView: View {
                     .disabled(config == nil)
                 }
             }
+            .onChange(of: photoItem) { item in
+                guard let item else { return }
+                Task { await readPicture(item) }
+            }
             .sheet(isPresented: $showScanner) {
                 NavigationStack {
                     QRScannerView { code in
@@ -165,6 +176,22 @@ struct OTPSetupView: View {
         }
     }
 
+    /// Reads the QR code in a picture, such as a screenshot of a website's setup page. The picture isn't kept.
+    private func readPicture(_ item: PhotosPickerItem) async {
+        let data = try? await item.loadTransferable(type: Data.self)
+        photoItem = nil
+        guard let data else {
+            message = String(localized: "The image could not be read.")
+            return
+        }
+        let codes = await QRPicture.codes(in: data)
+        if let uri = codes.first(where: { OTPConfig(uri: $0) != nil }) {
+            load(uri: uri)
+        } else {
+            message = String(localized: "No one-time-password QR code was found in that picture.")
+        }
+    }
+
     private func pasteURI() {
         guard let s = UIPasteboard.general.string else {
             message = String(localized: "The clipboard is empty.")
@@ -178,6 +205,25 @@ struct OTPSetupView: View {
         } else {
             message = String(localized: "The clipboard does not contain an OTP link or secret.")
         }
+    }
+}
+
+/// Finds the QR codes in a picture, on the device.
+enum QRPicture {
+    static func codes(in data: Data) async -> [String] {
+        await Task.detached(priority: .userInitiated) { () -> [String] in
+            let request = VNDetectBarcodesRequest()
+            request.symbologies = [.qr]
+            try? VNImageRequestHandler(data: data, options: [:]).perform([request])
+            let found = (request.results ?? []).compactMap(\.payloadStringValue)
+            if !found.isEmpty { return found }
+
+            // Vision doesn't work in every simulator; Core Image's older detector does.
+            guard let image = CIImage(data: data) else { return [] }
+            let detector = CIDetector(ofType: CIDetectorTypeQRCode, context: nil,
+                                      options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])
+            return (detector?.features(in: image) ?? []).compactMap { ($0 as? CIQRCodeFeature)?.messageString }
+        }.value
     }
 }
 

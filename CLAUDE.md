@@ -34,7 +34,8 @@ to the one that asked (for example an engine change for Desktop is an issue in S
 - **Texts:** the translation tables `Tools/Localization/strings_*.py` (keyed by the English text)
   are copied unchanged into SaveKey for Android (`tools/localization/tables/`), and Desktop takes
   them from Android. A changed English text is a new key for them, so new and changed texts get all
-  their translations here first.
+  their translations here first. Norwegian (nb, nn) is in `Tools/Localization/nordic.py`, apart from
+  those tables because Android and Desktop have their own; a new text needs it too.
 - **Engine:** separate from Android's Kotlin `core/`, but both must read, write and merge the same
   files the same way. SaveKey for Android's "iPhone ↔ Android check" (`crosscheck.yml`) builds this
   repository's `Packages/KeePassCore` from main, on Android's pull requests, on its main and weekly,

@@ -550,10 +550,11 @@ public enum CardTextParser {
         "AMERICAN", "EXPRESS", "DISCOVER", "MAESTRO", "UNIONPAY", "JCB", "DINERS", "CLUB", "INTERNATIONAL",
         "CONTACTLESS", "CUSTOMER", "ATM", "BLACK", "PREMIUM", "STANDARD", "NATIONAL", "AUTHORIZED",
         "ELO", "HIPERCARD", "RUPAY", "MIR", "PAY", "MOBILE", "ONLINE", "VIRTUAL", "EUROPE", "EURO", "USA",
-        // Portuguese / Spanish / French / Italian / German
+        // Portuguese / Spanish / French / Italian / German / Norwegian
         "BANCO", "CARTAO", "CARTÃO", "DEBITO", "DÉBITO", "CREDITO", "CRÉDITO", "VALIDO", "VÁLIDO", "VALIDA",
         "VÁLIDA", "ATE", "ATÉ", "DESDE", "MES", "MÊS", "ANO", "TITULAR", "CLIENTE", "TARJETA", "HASTA",
         "CARTE", "BANQUE", "CARTA", "KARTE", "GÜLTIG", "BIS", "INTERNACIONAL", "NACIONAL", "MULTIBANCO",
+        "KORT", "GYLDIG", "TIL",
     ]
 
     static func findHolder(in rows: [Row], numberRowY: Double?) -> String? {

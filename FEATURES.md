@@ -21,8 +21,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | Browsing | Nested groups, search (all fields), sorting | ✅ | ✅ | ✅ |
 | | Custom icons, expired-entry markers | ✅ | ✅ | ✅ |
 | Appearance | Automatic / Light / Dark, logo colours for icons | ✅ | ✅ | ✅ |
-| Languages | en, de, es, fr, it, pt-BR, pt-PT; choose in Settings | ✅ | ✅ | ✅ |
-| | Norwegian (Bokmål, Nynorsk) | ❌ | ⭐ | ⭐ |
+| Languages | en, de, es, fr, it, nb, nn, pt-BR, pt-PT; choose in Settings | ✅ | ✅ | ✅ |
 | Website icons | Optional site logos, off by default, fetched directly over HTTPS | ✅ | ✅ (the only use of Android's internet permission) | ✅ (post-quantum TLS: X25519MLKEM768) |
 | Entries | Copy with auto-clearing clipboard | ✅ | ✅ | ✅ |
 | | Reveal with colour-coded characters | ✅ | ✅ | ✅ |
@@ -33,9 +32,10 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | | Attachments (preview, share/save, add, remove) | ✅ Quick Look | ✅ open, share, save | ✅ open in its app, save to…; no preview |
 | | Full history with restore | ✅ | ✅ | ✅ |
 | One-time passwords | TOTP (SHA-1/256/512), HOTP, Steam; live countdown | ✅ | ✅ | ✅ |
-| | Set up by QR, `otpauth://` link or by hand | ✅ camera | ✅ camera, picture | ✅ picture (screenshot), link, by hand |
+| | Set up by QR, `otpauth://` link or by hand | ✅ camera, picture | ✅ camera, picture | ✅ picture (screenshot), link, by hand |
 | | Reads KeePassXC, KeePass 2.47+, legacy KeePassXC, KeeOtp formats | ✅ | ✅ (engine) | ✅ (engine) |
 | Editing | Create, edit, delete entries and groups; Recycle Bin | ✅ | ✅ | ✅ |
+| | Recycle Bin shown in the app's language, whatever the file calls it | ✅ | ❌ | ✅ |
 | | Group notes and "Include in search" | ✅ | ✅ | ✅ |
 | | Duplicate entries | ✅ | ✅ | ✅ |
 | | Move entries and groups | ✅ | ✅ | ✅ |

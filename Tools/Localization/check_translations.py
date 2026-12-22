@@ -206,6 +206,10 @@ def main():
             where = ", ".join(keys[k][:3]) if "--where" in sys.argv else ""
             print("  " + repr(k) + (f"   ({where})" if where else ""))
         return 1
+    problems = make_strings.check()
+    if problems:
+        print("\n".join(problems))
+        return 1
     print("Every key is translated.")
     return 0
 

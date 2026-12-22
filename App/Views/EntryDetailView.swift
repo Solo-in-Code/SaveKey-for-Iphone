@@ -170,8 +170,9 @@ struct EntryDetailView: View {
                     Text(entry.title.isEmpty ? String(localized: "(untitled)") : entry.title)
                         .font(.title3.bold())
                         .textSelection(.enabled)
-                    if !entry.path.isEmpty {
-                        Label(entry.path, systemImage: "folder")
+                    let path = session.database.shownPath(of: entry)
+                    if !path.isEmpty {
+                        Label(path, systemImage: "folder")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
