@@ -90,7 +90,7 @@ def scan(src):
             continue
         i += 1
 
-SWIFTUI = {"Text", "Button", "Label", "Section", "Toggle", "Picker", "TextField", "SecureField", "DatePicker",
+SWIFTUI = {"Text", "Button", "NavigationLink", "Label", "Section", "Toggle", "Picker", "TextField", "SecureField", "DatePicker",
            "Stepper", "Menu", "Link", "ProgressView", "navigationTitle", "alert", "confirmationDialog",
            "accessibilityLabel", "accessibilityHint", "help", "LabeledContent"}
 LABELLED = {("InfoRow", "label"), ("searchable", "prompt")}
@@ -100,6 +100,7 @@ INT_EXPRS = {
     "draft.parallelism", "settings.passwordOptions.length", "settings.passphraseOptions.wordCount",
     "counter", "period", "otp.digits", "otp.period", "Int(bits)", "Int(s)", "remaining",
     "entry.history.count", "group.allEntries.count", "$0",
+    "count", "exported.count", "imported.result.items.count", "result.passkeyCount",
 }
 
 def interp_to_spec(content, ints_seen):

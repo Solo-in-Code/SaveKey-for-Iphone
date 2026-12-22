@@ -6,6 +6,10 @@
 "%@ ending in %@" = "%@ ending in %@";
 "%@ unlock needs to be set up again. Unlock with your master password." = "%@ unlock needs to be set up again. Unlock with your master password.";
 "%@ · %lld bits" = "%@ · %lld bits";
+"%lld entries exported to “%@”." = "%lld entries exported to “%@”.";
+"%lld entries from %@ go into this new database, with its folders as groups." = "%lld entries from %@ go into this new database, with its folders as groups.";
+"%lld entries from %@. They go into a new group, “%@”." = "%lld entries from %@. They go into a new group, “%@”.";
+"%lld entries imported into “%@”." = "%lld entries imported into “%@”.";
 "%lld results" = "%lld results";
 "(unnamed)" = "(unnamed)";
 "(untitled)" = "(untitled)";
@@ -34,6 +38,7 @@
 "Allow camera access in Settings to scan QR codes, or enter the secret manually." = "Allow camera access in Settings to scan QR codes, or enter the secret manually.";
 "Allow other keyboards" = "Allow other keyboards";
 "Also include" = "Also include";
+"An export isn’t encrypted: anyone who gets the file can read every password in it. Keep it only as long as you need it, then delete it." = "An export isn’t encrypted: anyone who gets the file can read every password in it. Keep it only as long as you need it, then delete it.";
 "Another device or sync tool put back a version of the database without your latest changes, more than once. Your changes are kept on this iPhone, but SaveKey stopped saving them automatically. If you sync with “rclone copy”, use “rclone bisync” so changes go both ways." = "Another device or sync tool put back a version of the database without your latest changes, more than once. Your changes are kept on this iPhone, but SaveKey stopped saving them automatically. If you sync with “rclone copy”, use “rclone bisync” so changes go both ways.";
 "App settings" = "App settings";
 "Appearance" = "Appearance";
@@ -46,6 +51,7 @@
 "Banking" = "Banking";
 "Base32 secret key" = "Base32 secret key";
 "Biometrics" = "Biometrics";
+"Bitwarden (JSON)" = "Bitwarden (JSON)";
 "Block screenshots" = "Block screenshots";
 "Brackets ([]{}()<>)" = "Brackets ([]{}()<>)";
 "Calibrate for 1 second" = "Calibrate for 1 second";
@@ -101,6 +107,7 @@
 "Create new database" = "Create new database";
 "Created" = "Created";
 "Credentials" = "Credentials";
+"CSV" = "CSV";
 "Custom fields" = "Custom fields";
 "Custom fields need a name." = "Custom fields need a name.";
 "Custom icons" = "Custom icons";
@@ -153,6 +160,8 @@
 "Expiration" = "Expiration";
 "Expires" = "Expires";
 "Expiry date" = "Expiry date";
+"Export" = "Export";
+"Export…" = "Export…";
 "Extended ASCII (é, ß, ¿…)" = "Extended ASCII (é, ß, ¿…)";
 "Fair" = "Fair";
 "Field name" = "Field name";
@@ -160,6 +169,7 @@
 "File" = "File";
 "Follow in folder…" = "Follow in folder…";
 "Follows the file in its folder" = "Follows the file in its folder";
+"For Apple Passwords, Chrome, Edge, Firefox and most others: logins only (title, web address, user name, password, notes, one-time code)." = "For Apple Passwords, Chrome, Edge, Firefox and most others: logins only (title, web address, user name, password, notes, one-time code).";
 "Format" = "Format";
 "Front" = "Front";
 "General" = "General";
@@ -168,6 +178,7 @@
 "Generator" = "Generator";
 "Group name" = "Group name";
 "Groups" = "Groups";
+"Groups become folders; keeps notes, custom fields, one-time codes and cards. Attachments and history aren’t exported." = "Groups become folders; keeps notes, custom fields, one-time codes and cards. Attachments and history aren’t exported.";
 "Has one-time code" = "Has one-time code";
 "Hidden while your screen is shared" = "Hidden while your screen is shared";
 "Hide %@" = "Hide %@";
@@ -184,6 +195,10 @@
 "If a sync tool such as rclone or Syncthing keeps replacing the file, use “Follow in folder…” so SaveKey finds it by its name." = "If a sync tool such as rclone or Syncthing keeps replacing the file, use “Follow in folder…” so SaveKey finds it by its name.";
 "Ignore for now" = "Ignore for now";
 "Immediately" = "Immediately";
+"Import" = "Import";
+"Import and export" = "Import and export";
+"Import from another password manager…" = "Import from another password manager…";
+"Imported from %@" = "Imported from %@";
 "Include in search" = "Include in search";
 "Information" = "Information";
 "Inherit" = "Inherit";
@@ -272,6 +287,7 @@
 "Other keyboards, including AI keyboards, can send what you type to their developers. When this is off, SaveKey always uses Apple’s keyboard. The change applies after you close SaveKey and open it again." = "Other keyboards, including AI keyboards, can send what you type to their developers. When this is off, SaveKey always uses Apple’s keyboard. The change applies after you close SaveKey and open it again.";
 "Overwrite with my changes" = "Overwrite with my changes";
 "Parallelism: %lld" = "Parallelism: %lld";
+"Passkeys not imported: %lld. SaveKey can’t use them, so don’t delete them from %@." = "Passkeys not imported: %lld. SaveKey can’t use them, so don’t delete them from %@.";
 "Passphrase" = "Passphrase";
 "Passphrases use the EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0." = "Passphrases use the EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0.";
 "Password" = "Password";
@@ -291,6 +307,7 @@
 "QuickType suggestions share usernames and website addresses (never passwords) with iOS so it can offer them above the keyboard. They update when you open or save a database." = "QuickType suggestions share usernames and website addresses (never passwords) with iOS so it can offer them above the keyboard. They update when you open or save a database.";
 "Read: %@." = "Read: %@.";
 "Reading card…" = "Reading card…";
+"Reads an export from Bitwarden (JSON or CSV), Apple Passwords, Chrome, Edge, Brave, Firefox, 1Password, LastPass or Proton Pass into a new group. Its folders become groups inside it." = "Reads an export from Bitwarden (JSON or CSV), Apple Passwords, Chrome, Edge, Brave, Firefox, 1Password, LastPass or Proton Pass into a new group. Its folders become groups inside it.";
 "Recycle Bin" = "Recycle Bin";
 "Regenerate" = "Regenerate";
 "Remember key files" = "Remember key files";
@@ -316,6 +333,7 @@
 "SaveKey" = "SaveKey";
 "SaveKey AutoFill is on" = "SaveKey AutoFill is on";
 "SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@" = "SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@";
+"SaveKey doesn’t recognise this file. In the other password manager, export as CSV or as unencrypted JSON." = "SaveKey doesn’t recognise this file. In the other password manager, export as CSV or as unencrypted JSON.";
 "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty." = "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty.";
 "SaveKey now follows “%@” in “%@”" = "SaveKey now follows “%@” in “%@”";
 "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps." = "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps.";
@@ -365,7 +383,9 @@
 "The database could not be saved: %@" = "The database could not be saved: %@";
 "The database header is invalid: %@." = "The database header is invalid: %@.";
 "The database is corrupted: %@." = "The database is corrupted: %@.";
+"The export file isn’t encrypted: delete it when you’re done." = "The export file isn’t encrypted: delete it when you’re done.";
 "The file could not be accessed. Try opening it again from Files." = "The file could not be accessed. Try opening it again from Files.";
+"The file couldn’t be written." = "The file couldn’t be written.";
 "The file didn’t read back as written, so SaveKey put the previous version back." = "The file didn’t read back as written, so SaveKey put the previous version back.";
 "The file didn’t read back as written." = "The file didn’t read back as written.";
 "The file was changed by another app or device, but SaveKey couldn’t read the new version: %@" = "The file was changed by another app or device, but SaveKey couldn’t read the new version: %@";
@@ -388,6 +408,8 @@
 "This card expired %@." = "This card expired %@.";
 "This card number doesn't pass the card checksum — check for a typo or a misread digit." = "This card number doesn't pass the card checksum — check for a typo or a misread digit.";
 "This entry expired %@." = "This entry expired %@.";
+"This export is encrypted. Export again without encryption, import that file, then delete it." = "This export is encrypted. Export again without encryption, import that file, then delete it.";
+"This file has no entries." = "This file has no entries.";
 "This file is not a KeePass database." = "This file is not a KeePass database.";
 "This group is empty" = "This group is empty";
 "This note expired %@." = "This note expired %@.";

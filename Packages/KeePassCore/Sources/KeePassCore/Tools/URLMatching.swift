@@ -29,10 +29,15 @@ public enum URLMatcher {
         return lastTwo
     }
 
+    /// Whether a custom field holds an additional URL.
+    static func isURLField(_ key: String) -> Bool {
+        key.hasPrefix("KP2A_URL") || key.uppercased().hasPrefix("URL_")
+    }
+
     /// All URLs associated with an entry: URL plus KeePassXC / KeePass2Android additional URL fields.
     public static func urls(of entry: KPEntry) -> [String] {
         var result = [entry.url]
-        for f in entry.fields where f.key.hasPrefix("KP2A_URL") || f.key.uppercased().hasPrefix("URL_") {
+        for f in entry.fields where isURLField(f.key) {
             result.append(f.value)
         }
         return result.filter { !$0.isEmpty }

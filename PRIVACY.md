@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Last updated: 13 December 2026*
+*Last updated: 22 December 2026*
 
 SaveKey is a password manager for iPhone that works with KeePass databases.
 
@@ -30,10 +30,15 @@ storage or sync service you choose, under that service's own privacy policy.
   synced to other devices.
 - If you turn on website icons: the logos that were downloaded.
 - While a database is unlocked: attachments you open are decrypted into a protected temporary folder
-  that is erased when the database locks.
+  that is erased when the database locks. An export you make for another password manager is written
+  there too, and erased as soon as it is saved where you chose.
 - If you turn on QuickType suggestions for AutoFill (off by default): the usernames and website
   addresses of your entries are given to iOS, on your iPhone, so the keyboard can suggest them.
   Passwords are not.
+
+An export is the one file SaveKey writes without encryption, only when you ask for it and after a
+warning. Where it goes and when it is deleted is up to you. Importing another password manager's export
+happens on the iPhone; SaveKey doesn't keep or change that file.
 
 ## The internet
 

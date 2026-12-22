@@ -147,7 +147,7 @@ public enum Luhn {
 // MARK: - Expiry
 
 /// A card's "valid thru" month.
-public struct CardExpiry: Equatable, Hashable, Comparable {
+public struct CardExpiry: Equatable, Hashable, Comparable, Sendable {
     public let month: Int
     public let year: Int
 
@@ -212,7 +212,7 @@ public struct CardExpiry: Equatable, Hashable, Comparable {
 /// A payment card stored in an entry's fields. Field names follow KeePassDX's
 /// "Debit / Credit Card" template (Number, Holder, CVV, PIN; expiry = entry expiry date),
 /// so cards created here appear correctly in KeePassDX, and vice versa.
-public struct PaymentCard: Equatable {
+public struct PaymentCard: Equatable, Sendable {
     public static let numberKey = "Number"
     public static let holderKey = "Holder"
     public static let cvvKey = "CVV"

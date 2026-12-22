@@ -4,6 +4,8 @@ import UniformTypeIdentifiers
 import KeePassCore
 
 struct NewDatabaseView: View {
+    /// Another password manager's export to put in it, instead of the starter folders and sample entry.
+    var imported: ImportedPasswords?
     var onCreated: (DatabaseSession) -> Void
 
     @EnvironmentObject private var library: DatabaseLibrary
@@ -33,6 +35,15 @@ struct NewDatabaseView: View {
         NavigationStack {
             Form {
                 Group {
+                    if let imported {
+                        Section {
+                            Text("\(imported.result.items.count) entries from \(imported.result.source.displayName) go into this new database, with its folders as groups.")
+                        } header: {
+                            Text("Import")
+                        } footer: {
+                            Text(verbatim: imported.notice)
+                        }
+                    }
                     Section("Name") {
                         TextField("Database name", text: $name)
                     }
@@ -145,10 +156,17 @@ struct NewDatabaseView: View {
         ]
         let sampleTitle = String(localized: "Sample entry")
         let sampleNotes = String(localized: "You can delete this entry.")
+        let passwords = imported?.result
         Task {
             do {
                 let key = try CompositeKey(password: pw.isEmpty ? nil : pw, keyFileData: kf)
                 let (db, data) = try await Task.detached(priority: .userInitiated) { () throws -> (Database, Data) in
+                    if let passwords {
+                        // The export's own folders become the groups, at the top.
+                        let db = Database.create(name: dbName, settings: settings, groups: [])
+                        PasswordImport.add(passwords, to: db, into: db.root)
+                        return (db, try KDBX.save(db, key: key))
+                    }
                     let db = Database.create(name: dbName, settings: settings, groups: groups)
                     let internet = db.root.groups.first(where: { $0.iconID == 1 }) ?? db.root
                     let sample = db.createEntry(in: internet)

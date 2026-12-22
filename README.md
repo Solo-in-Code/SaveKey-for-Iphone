@@ -27,6 +27,7 @@ leaves the places you keep it. See the [privacy policy](PRIVACY.md).
 | **Secure notes** | "New note" saves to the Notes folder (created on first use; new databases include it). Entries in the Notes folder and its subfolders are notes: the note comes first, and there are no Credentials or One-time password sections. If an entry there already has a username, password, URL or one-time password, those still show, so nothing is hidden. Lists show when a note was last edited rather than its text, and AutoFill leaves notes out. Folders named "Notes", "Secure Notes", "Notas", "Notizen" or "Note" are recognised. |
 | **Generator** | Character-set passwords (length 4–128, look-alike exclusion, custom include/exclude) and EFF-diceware passphrases. |
 | **Database settings** | Name, description, default username, Recycle Bin, history limits, cipher, KDF and its cost (with 1-second calibration), compression, master key / key file change. |
+| **Import and export** | Reads another password manager's export: Bitwarden (JSON or CSV), Apple Passwords, Chrome, Edge, Brave, Firefox, 1Password, LastPass, Proton Pass, or any CSV with a password column. It goes into a new group (database menu › Database settings), or into a new database from the start screen; folders become groups, and one-time passwords, custom fields, notes and cards come along. Exports as Bitwarden JSON or CSV, after a warning that the file isn't encrypted. See [Moving from another password manager](#moving-from-another-password-manager). |
 | **Password AutoFill** | Extension that suggests entries matching the website, with search and Face ID. Optional QuickType suggestions (usernames and domains only). Copies the TOTP code after filling. |
 | **Saving** | Every change is saved to the database file at once. Before each save, SaveKey keeps the version that was on disk, still encrypted, in its own storage: one copy per database, not included in iCloud or computer backups, and deleted when you remove the database from the list. After saving, SaveKey reads the file back; if it isn't exactly what was written, the previous version is put back. |
 | **Sync** | While a database is open, SaveKey checks the file every few seconds and whenever you return to the app. Changes saved elsewhere are merged in the way KeePassXC's *Merge From Database* does it, also when you save on the iPhone after the file changed. A database opened read-only simply shows the latest version. "Open from a synced folder" and "Follow in folder…" make SaveKey find the file by its name in its folder, so it keeps working when rclone, Syncthing and similar tools replace the file. Conflict copies (rclone bisync, Syncthing, Dropbox, Nextcloud, iCloud) are offered for merging. See [Syncing with KeePassXC](#syncing-with-keepassxc-on-a-computer). |
@@ -178,6 +179,7 @@ Packages/KeePassCore/      platform-independent KeePass engine (Swift package)
     Crypto/                AES, ChaCha20, Salsa20, Argon2, BLAKE2b, SHA/HMAC
     Format/                KDBX reader/writer, XML mapping, key files, KDF
     Model/                 Database, KPGroup, KPEntry, Meta, merging (KeePassXC rules)
+    Import/                other password managers' exports: CSV, JSON, ZIP; and SaveKey's exports
     Tools/                 password generator, TOTP/HOTP, URL matching for AutoFill,
                            payment cards (brand detection, Luhn, card-scan text parser),
                            names of sync-tool conflict copies
@@ -190,7 +192,7 @@ Argon2, ChaCha20 and Salsa20 are implemented in Swift. Argon2 runs lanes in para
 
 ## How it was tested
 
-The engine (`Packages/KeePassCore`) was built and tested with Swift 6.0 (`swift test`, 49 tests):
+The engine (`Packages/KeePassCore`) was built and tested with Swift 6.0 (`swift test`, 63 tests):
 
 - **Crypto known-answer tests:** SHA-1/256/512, HMAC (RFC 4231), BLAKE2b, AES-256 (FIPS-197),
   ChaCha20 (RFC 7539), Salsa20 (eSTREAM), Argon2d/i/id (RFC 9106), TOTP/HOTP (RFC 6238 / 4226).
@@ -234,6 +236,23 @@ tried with this version yet: running it on an iPhone needs a paid developer acco
 protection (new since 1.0.0) was tried on that iPhone too: screenshots of SaveKey come out blank, a
 screen recording shows only the logo screen, the app switcher shows only the logo even with the
 password generator open, and a third-party keyboard isn't offered.
+
+## Moving from another password manager
+
+Export from the other password manager without encryption, import the file in SaveKey, check the result,
+then delete the file (also from Recently Deleted): anyone who gets it can read every password in it.
+
+| From | File | Good to know |
+|---|---|---|
+| Bitwarden | JSON (best) or CSV | JSON keeps every kind of item, cards included. CSV has only logins and notes. |
+| Apple Passwords | CSV or ZIP | On the iPhone: Settings › Apps › Safari › Export › Passwords. SaveKey opens the ZIP as it is and reads the passwords and credit cards in it. |
+| Chrome, Edge, Brave, Firefox | CSV | |
+| 1Password | CSV | From the computer app. Only Login and Password items are in it: not cards, secure notes or custom fields. |
+| LastPass | CSV | Credit card notes become cards. |
+| Proton Pass | CSV | Vaults become groups. Custom fields aren't in it. |
+
+Passkeys, attachments and password history aren't imported. SaveKey says how many passkeys a Bitwarden
+file has, so you don't delete them by mistake.
 
 ## Known limitations
 
