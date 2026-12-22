@@ -3,7 +3,7 @@
 KeePass (KDBX) password manager for iPhone: SwiftUI, iOS 16 or later, with its own KeePass engine in
 Swift (`Packages/KeePassCore`). Two Xcode projects: `SaveKey-Free.xcodeproj` (free Apple account, no
 AutoFill) and `SaveKey.xcodeproj` (paid account, adds the Password AutoFill extension). Released:
-v1.0.0 and v1.1.0 on GitHub Releases; not on the App Store yet (`docs/APP_STORE.md`).
+v1.0.0, v1.1.0 and v1.2.0 on GitHub Releases; not on the App Store yet (`docs/APP_STORE.md`).
 
 ## The SaveKey family
 
@@ -13,7 +13,7 @@ attached to the session with push access).
 
 | Project | Repository | What it is | Status |
 |---|---|---|---|
-| SaveKey for iPhone | [SaveKey-for-Iphone](https://github.com/Solo-in-Code/SaveKey-for-Iphone) | This repository. SwiftUI app. **The reference**: complete in every feature. | Released (v1.0.0, v1.1.0) |
+| SaveKey for iPhone | [SaveKey-for-Iphone](https://github.com/Solo-in-Code/SaveKey-for-Iphone) | This repository. SwiftUI app. **The reference**: complete in every feature. | Released (v1.0.0, v1.1.0, v1.2.0) |
 | SaveKey for Android | [SaveKey-for-Android](https://github.com/Solo-in-Code/SaveKey-for-Android) | Kotlin, Jetpack Compose. Owns the shared engine (`core/`). | Released (v1.0.0, v1.1.0, v1.2.0) |
 | SaveKey for Desktop | [SaveKey-for-Desktop](https://github.com/Solo-in-Code/SaveKey-for-Desktop) | Kotlin and Compose for Desktop, with Android's engine. Linux, Windows and macOS. | Released (v1.0.0, v1.0.1) |
 | InLines | [InLines](https://github.com/Solo-in-Code/InLines) | Post-quantum, peer-to-peer sync of `.kdbx` files between your own devices (Rust core; Apple, Android, Linux, Windows apps). The SaveKey apps open the files it keeps in step. | Released (v1.0.0) |
