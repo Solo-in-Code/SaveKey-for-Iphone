@@ -216,11 +216,11 @@ The engine (`Packages/KeePassCore`) was built and tested with Swift 6.0 (`swift 
   above changes nothing, so SaveKey doesn't save files that nobody changed.
 - **Sync in the app:** the session, file and library code was compiled on Linux with stand-ins for the
   Apple-only file APIs (bookmarks that follow a replaced file into the trash, file coordination,
-  iCloud versions) and run through 51 scripted checks (`Tools/SyncCheck/run.sh`): a file replaced by
+  iCloud versions) and run through 66 scripted checks (`Tools/SyncCheck/run.sh`): a file replaced by
   rclone, following the folder, merging changes made on the computer, merging before saving, the
   overwrite warning with a one-way copy, conflict copies and iCloud versions, a new password
   elsewhere, a half-uploaded file, a change whose date and size look unchanged, read-only mirroring,
-  and pausing while an editor is open.
+  pausing while an editor is open, and restoring the version kept before a save.
 - **Notes folder:** the folder lookup (subfolders, Recycle Bin, other names such as "Notas") was
   compiled against the engine and checked separately.
 - **Translations:** `Tools/Localization/check_translations.py` extracts every on-screen text from the
