@@ -90,6 +90,9 @@ xcodegen generate --spec project-free.yml            #   regenerate and commit b
 ```
 
 CI (`.github/workflows/tests.yml`, Swift 6.0 on Linux) runs the engine tests, the sync check and
-both translation checks on every push. The app itself needs Xcode, so the owner tries changes on
-the iPhone. Without XcodeGen, make the same change in both `.yml` files and both `project.pbxproj`.
+both translation checks on every push. `ipa.yml` builds the full app with Xcode on pull requests (and by
+hand: Actions › iPhone app), so it shows whether the app compiles, and uploads `SaveKey-unsigned.ipa`:
+send the owner the direct artifact link. Signed with a free account, that .ipa has no AutoFill and no
+"Export to another app" (Apple's limit); the simulator offers SaveKey for AutoFill. The owner tries
+changes on the iPhone. Without XcodeGen, make the same change in both `.yml` files and both `project.pbxproj`.
 A new version changes `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in all four.

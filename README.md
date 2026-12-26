@@ -134,10 +134,28 @@ Free-account limits:
 Everything else works on the free account, including Face ID unlock, the clipboard and OTP codes.
 When you upgrade to a paid account, switch to `SaveKey.xcodeproj` to get AutoFill.
 
+## The .ipa, to sign yourself
+
+GitHub builds the full app, AutoFill included, as `SaveKey-unsigned.ipa`: in **Actions › iPhone app**, open a run
+and download it under **Artifacts** (you need to be signed in to GitHub). Nobody's Apple account is in it, so
+iOS only installs it after you sign it with yours, for example with [AltStore](https://altstore.io),
+[SideStore](https://sidestore.io) or [Sideloadly](https://sideloadly.io).
+
+What you get depends on the account you sign with, not on the file:
+
+- **Free Apple ID:** SaveKey works as from `SaveKey-Free.xcodeproj`, without Password AutoFill and "Export to
+  another app". Apple gives the permission they need to paid accounts only, and no signing tool can add it.
+- **Paid developer account:** both can work if the app and its extension (`….autofill`) are signed with the
+  **AutoFill Credential Provider** and **App Groups** capabilities. Running `SaveKey.xcodeproj` from Xcode sets
+  that up for you.
+
+Without a paid account, you can try AutoFill in the iPhone Simulator: run `SaveKey.xcodeproj` there and turn on
+SaveKey in **Settings › General › AutoFill & Passwords**.
+
 ## Getting it running
 
 Requirements: a Mac with **Xcode 16 or newer**, and an iPhone on iOS 16+ (the simulator works too,
-apart from Face ID and AutoFill).
+with a simulated Face ID).
 
 1. Open `SaveKey.xcodeproj` (paid account; see above for free accounts).
 2. Set your own `BUNDLE_ID_BASE` (e.g. `com.yourname.savekey`) in `SaveKey-Signing.xcconfig`
@@ -170,7 +188,8 @@ Shared/Localization/       translations (Localizable.strings and InfoPlist.strin
 Tools/Localization/        translation tables; make_strings.py writes Shared/Localization,
                            check_translations.py finds texts that still need translating
 Tools/SyncCheck/           runs the file-sync code on Linux through scripted situations
-.github/workflows/         CI: engine tests, sync check and translation check on every push
+.github/workflows/         CI: engine tests, sync check and translation check on every push; the app itself
+                           (SaveKey-unsigned.ipa) on pull requests
 LICENSE                    the GNU AGPL v3 text; APP_STORE_EXCEPTION.md adds the app store permission
 PRIVACY.md                 privacy policy
 docs/APP_STORE.md          what publishing on the App Store will need
