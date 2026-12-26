@@ -257,8 +257,8 @@ enum FileWriteError: LocalizedError, Equatable {
 
 /// Before each save, SaveKey keeps the version of the database that was on disk, still encrypted,
 /// in its own storage: one copy per database, replaced at every save, as SaveKey for Android and
-/// Desktop do. The copies aren't included in iCloud or computer backups of the iPhone, and a
-/// database's copy is deleted when it is removed from the list.
+/// Desktop do. The copies aren't included in iCloud or computer backups of the iPhone. The list of
+/// databases can restore a copy or save it elsewhere, and deletes it when the database is removed.
 enum DatabaseBackups {
     /// Application Support/Backups in SaveKey's own container. The sync check points it elsewhere.
     nonisolated(unsafe) static var folder: URL = FileManager.default
@@ -282,6 +282,34 @@ enum DatabaseBackups {
         #else
         try data.write(to: url(for: id), options: [.atomic])
         #endif
+    }
+
+    static func read(for id: UUID) throws -> Data {
+        let data = try Data(contentsOf: url(for: id))
+        guard KDBX.isKeePassFile(data) else { throw KDBXError.notAKeePassFile }
+        return data
+    }
+
+    /// When the copy was kept, which is when the database was last saved; nil without a copy.
+    static func date(for id: UUID) -> Date? {
+        try? url(for: id).resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+    }
+
+    /// Puts the copy back as the database file. The version that was there becomes the copy, so restoring
+    /// again switches back. Whatever goes wrong, the copy isn't lost.
+    static func restore(_ id: UUID, to file: ScopedFile) throws {
+        let copy = try read(for: id)
+        // Downloads a file that is only in iCloud, so that its version can be kept. A missing file is made again.
+        if FileAccess.exists(file) { _ = try FileAccess.read(file) }
+        do {
+            try FileAccess.write(copy, to: file) { current in
+                // Something that isn't a database doesn't replace the good copy.
+                if current != copy, KDBX.isKeePassFile(current) { try keep(current, for: id) }
+            }
+        } catch {
+            if (try? read(for: id)) != copy { try? keep(copy, for: id) }
+            throw error
+        }
     }
 
     static func remove(for id: UUID) {

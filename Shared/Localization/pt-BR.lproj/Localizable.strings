@@ -104,6 +104,7 @@
 "Could not open file" = "Não foi possível abrir o arquivo";
 "Could not read %@: %@" = "Não foi possível ler %1$@: %2$@";
 "Could not read the database contents: %@." = "Não foi possível ler o conteúdo do banco de dados: %@.";
+"Could not restore the previous version" = "Não foi possível restaurar a versão anterior";
 "Couldn’t follow the folder" = "Não foi possível usar a pasta";
 "Couldn’t merge the copy" = "Não foi possível mesclar a cópia";
 "Counter: %lld" = "Contador: %lld";
@@ -313,6 +314,7 @@
 "Please check the details before saving." = "Confira os dados antes de salvar.";
 "Preview" = "Pré-visualização";
 "Previous version" = "Versão anterior";
+"Previous version restored" = "Versão anterior restaurada";
 "Privacy policy" = "Política de privacidade";
 "Prompt for %@ automatically" = "Pedir %@ automaticamente";
 "Protected" = "Protegido";
@@ -333,12 +335,15 @@
 "Remove unused custom icons" = "Remover ícones personalizados não usados";
 "Restart SaveKey" = "Reinicie o SaveKey";
 "Restore" = "Restaurar";
+"Restore previous version…" = "Restaurar a versão anterior…";
+"Restore the previous version?" = "Restaurar a versão anterior?";
 "Restore this version?" = "Restaurar esta versão?";
 "Retry" = "Tentar de novo";
 "Rounds: %@" = "Rodadas: %@";
 "Same as iPhone" = "Igual ao iPhone";
 "Sample entry" = "Entrada de exemplo";
 "Save" = "Salvar";
+"Save a copy…" = "Salvar uma cópia…";
 "Save again" = "Salvar de novo";
 "Save card images in the entry" = "Salvar imagens do cartão na entrada";
 "Save failed" = "Falha ao salvar";
@@ -348,6 +353,7 @@
 "SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@" = "O SaveKey não conseguiu manter uma cópia da versão anterior, então nada foi salvo: %@";
 "SaveKey doesn’t recognise this file. In the other password manager, export as CSV or as unencrypted JSON." = "O SaveKey não reconhece este arquivo. No outro gerenciador de senhas, exporte como CSV ou como JSON sem criptografia.";
 "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty." = "O SaveKey é software livre: você pode redistribuí-lo e modificá-lo nos termos da GNU Affero General Public License, versão 3 ou (a seu critério) qualquer versão posterior. Ele é fornecido sem nenhuma garantia.";
+"SaveKey kept this version of “%@” on %@, just before the last save. It replaces the file, and the version that is there now is kept instead, so you can switch back. It opens with the master password it had then." = "O SaveKey guardou esta versão de “%@” em %@, logo antes do último salvamento. Ela substitui o arquivo, e a versão atual é guardada no lugar dela, então você pode voltar atrás. Ela abre com a senha mestra que tinha na época.";
 "SaveKey now follows “%@” in “%@”" = "O SaveKey agora segue “%1$@” em “%2$@”";
 "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps." = "O SaveKey lê e grava bancos de dados KeePass padrão (KDBX 3.1 e 4.x), compatíveis com KeePass, KeePassXC, KeePassDX e outros apps KeePass.";
 "SaveKey stays hidden while the screen is recorded, mirrored, shared or controlled remotely, and comes back when that stops." = "O SaveKey fica oculto enquanto a tela é gravada, espelhada, compartilhada ou controlada remotamente, e volta quando isso parar.";
@@ -413,6 +419,7 @@
 "The master key has changed. Unlock with your password to set up %@ again." = "A chave mestra mudou. Desbloqueie com sua senha para configurar o %@ de novo.";
 "The passwords do not match." = "As senhas não coincidem.";
 "The photos could not be loaded." = "Não foi possível carregar as fotos.";
+"The previous version that SaveKey keeps on this iPhone will be deleted too. To keep it, use “Restore previous version…” first and save a copy." = "A versão anterior que o SaveKey guarda neste iPhone também será apagada. Para mantê-la, use antes “Restaurar a versão anterior…” e salve uma cópia.";
 "The Recycle Bin is empty" = "A Lixeira está vazia";
 "The SaveKey logo is not covered by this license; all rights reserved." = "O logotipo do SaveKey não é coberto por esta licença; todos os direitos reservados.";
 "There are two attachments named “%@”." = "Há dois anexos chamados “%@”.";

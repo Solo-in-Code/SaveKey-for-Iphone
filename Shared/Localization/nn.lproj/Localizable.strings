@@ -104,6 +104,7 @@
 "Could not open file" = "Kunne ikkje opne fila";
 "Could not read %@: %@" = "Kunne ikkje lese %@: %@";
 "Could not read the database contents: %@." = "Kunne ikkje lese innhaldet i databasen: %@.";
+"Could not restore the previous version" = "Kunne ikkje gjenopprette den førre versjonen";
 "Couldn’t follow the folder" = "Kunne ikkje følgje mappa";
 "Couldn’t merge the copy" = "Kunne ikkje slå saman kopien";
 "Counter: %lld" = "Teljar: %lld";
@@ -313,6 +314,7 @@
 "Please check the details before saving." = "Kontroller opplysningane før du lagrar.";
 "Preview" = "Førehandsvising";
 "Previous version" = "Førre versjon";
+"Previous version restored" = "Førre versjon er gjenoppretta";
 "Privacy policy" = "Personvernerklæring";
 "Prompt for %@ automatically" = "Be om %@ automatisk";
 "Protected" = "Verna";
@@ -333,12 +335,15 @@
 "Remove unused custom icons" = "Fjern ubrukte eigne ikon";
 "Restart SaveKey" = "Start SaveKey på nytt";
 "Restore" = "Gjenopprett";
+"Restore previous version…" = "Gjenopprett førre versjon …";
+"Restore the previous version?" = "Vil du gjenopprette den førre versjonen?";
 "Restore this version?" = "Gjenopprette denne versjonen?";
 "Retry" = "Prøv igjen";
 "Rounds: %@" = "Rundar: %@";
 "Same as iPhone" = "Same som iPhonen";
 "Sample entry" = "Dømeoppføring";
 "Save" = "Lagre";
+"Save a copy…" = "Lagre ein kopi …";
 "Save again" = "Lagre igjen";
 "Save card images in the entry" = "Lagre bilete av kortet i oppføringa";
 "Save failed" = "Lagringa mislukkast";
@@ -348,6 +353,7 @@
 "SaveKey couldn’t keep a copy of the previous version, so nothing was saved: %@" = "SaveKey kunne ikkje ta vare på ein kopi av den førre versjonen, så ingenting vart lagra: %@";
 "SaveKey doesn’t recognise this file. In the other password manager, export as CSV or as unencrypted JSON." = "SaveKey kjenner ikkje att denne fila. Eksporter som CSV eller som ukryptert JSON i den andre passordhandsamaren.";
 "SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty." = "SaveKey er fri programvare: Du kan dele og endre han på vilkåra i GNU Affero General Public License, versjon 3 eller (etter ditt val) ein seinare versjon. Han kjem heilt utan garanti.";
+"SaveKey kept this version of “%@” on %@, just before the last save. It replaces the file, and the version that is there now is kept instead, so you can switch back. It opens with the master password it had then." = "SaveKey tok vare på denne versjonen av «%@» %@, rett før siste lagring. Han erstattar fila, og versjonen som er der no, blir teken vare på i staden, så du kan byte tilbake. Han blir opna med hovudpassordet han hadde då.";
 "SaveKey now follows “%@” in “%@”" = "SaveKey følgjer no «%@» i «%@»";
 "SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps." = "SaveKey les og skriv vanlege KeePass-databasar (KDBX 3.1 og 4.x), kompatible med KeePass, KeePassXC, KeePassDX og andre KeePass-appar.";
 "SaveKey stays hidden while the screen is recorded, mirrored, shared or controlled remotely, and comes back when that stops." = "SaveKey er skjult medan skjermen blir teken opp, spegla, delt eller fjernstyrt, og kjem tilbake når det stoppar.";
@@ -413,6 +419,7 @@
 "The master key has changed. Unlock with your password to set up %@ again." = "Hovudnøkkelen er endra. Lås opp med passordet for å setje opp %@ på nytt.";
 "The passwords do not match." = "Passorda er ikkje like.";
 "The photos could not be loaded." = "Bileta kunne ikkje lastast inn.";
+"The previous version that SaveKey keeps on this iPhone will be deleted too. To keep it, use “Restore previous version…” first and save a copy." = "Den førre versjonen som SaveKey har på denne iPhonen, blir òg sletta. Viss du vil ta vare på han, bruker du først «Gjenopprett førre versjon …» og lagrar ein kopi.";
 "The Recycle Bin is empty" = "Papirkorga er tom";
 "The SaveKey logo is not covered by this license; all rights reserved." = "SaveKey-logoen er ikkje omfatta av denne lisensen; med einerett.";
 "There are two attachments named “%@”." = "Det finst to vedlegg med namnet «%@».";

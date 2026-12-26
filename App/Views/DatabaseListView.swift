@@ -16,6 +16,7 @@ struct DatabaseListView: View {
     @State private var showGenerator = false
     @State private var unlocking: DatabaseReference?
     @State private var removing: DatabaseReference?
+    @State private var restoring: DatabaseReference?
     @State private var importError: String?
     /// Another password manager's export, for a new database.
     @StateObject private var passwords = PasswordFileReader()
@@ -160,7 +161,7 @@ struct DatabaseListView: View {
             Button("Remove", role: .destructive) { library.remove(ref) }
             Button("Cancel", role: .cancel) {}
         } message: { ref in
-            Text("“\(ref.fileName)” will be removed from SaveKey. The file itself is not deleted.")
+            Text(removalMessage(for: ref))
         }
         .alert("Could not open database", isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
             Button("OK", role: .cancel) {}
@@ -224,6 +225,13 @@ struct DatabaseListView: View {
                             } label: {
                                 Label("Follow in folder…", systemImage: "folder.badge.gearshape")
                             }
+                            if DatabaseBackups.date(for: ref.id) != nil {
+                                Button {
+                                    restoring = ref
+                                } label: {
+                                    Label("Restore previous version…", systemImage: "clock.arrow.circlepath")
+                                }
+                            }
                             Button(role: .destructive) {
                                 removing = ref
                             } label: {
@@ -242,6 +250,13 @@ struct DatabaseListView: View {
             .themedRows()
         }
         .themedBackground()
+        .restoresPreviousVersion(of: $restoring)
+    }
+
+    private func removalMessage(for ref: DatabaseReference) -> String {
+        let message = String(localized: "“\(ref.fileName)” will be removed from SaveKey. The file itself is not deleted.")
+        guard DatabaseBackups.date(for: ref.id) != nil else { return message }
+        return message + "\n\n" + String(localized: "The previous version that SaveKey keeps on this iPhone will be deleted too. To keep it, use “Restore previous version…” first and save a copy.")
     }
 
     private var emptyState: some View {
@@ -354,6 +369,93 @@ struct DatabaseListView: View {
                 unlocking = ref
             } catch {
                 importError = error.localizedDescription
+            }
+        }
+    }
+}
+
+private extension View {
+    /// Asks what to do with the copy that SaveKey kept of a database: put it back, or save it somewhere else.
+    func restoresPreviousVersion(of reference: Binding<DatabaseReference?>) -> some View {
+        modifier(PreviousVersionRestorer(reference: reference))
+    }
+}
+
+private struct PreviousVersionRestorer: ViewModifier {
+    @Binding var reference: DatabaseReference?
+    @EnvironmentObject private var library: DatabaseLibrary
+
+    private struct Failure {
+        let reference: DatabaseReference
+        let message: String
+    }
+
+    @State private var failure: Failure?
+    @State private var copy: BinaryFileDocument?
+    @State private var copyName = ""
+    @State private var showExporter = false
+
+    func body(content: Content) -> some View {
+        content
+            .alert("Restore the previous version?",
+                   isPresented: Binding(get: { reference != nil }, set: { if !$0 { reference = nil } }),
+                   presenting: reference) { ref in
+                Button("Restore") { restore(ref) }
+                Button("Save a copy…") { saveCopy(of: ref) }
+                Button("Cancel", role: .cancel) {}
+            } message: { ref in
+                Text("SaveKey kept this version of “\(ref.fileName)” on \(keptDate(of: ref)), just before the last save. It replaces the file, and the version that is there now is kept instead, so you can switch back. It opens with the master password it had then.")
+            }
+            .alert("Could not restore the previous version",
+                   isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } }),
+                   presenting: failure) { failure in
+                Button("Save a copy…") { saveCopy(of: failure.reference) }
+                Button("OK", role: .cancel) {}
+            } message: { failure in
+                Text(failure.message)
+            }
+            .fileExporter(isPresented: $showExporter, document: copy, contentType: .kdbx,
+                          defaultFilename: copyName) { result in
+                copy = nil
+                if case .failure(let error) = result {
+                    ToastCenter.shared.show(error.localizedDescription, seconds: 4)
+                }
+            }
+    }
+
+    private func keptDate(of ref: DatabaseReference) -> String {
+        DatabaseBackups.date(for: ref.id)?.formatted(date: .abbreviated, time: .shortened) ?? "–"
+    }
+
+    private func restore(_ ref: DatabaseReference) {
+        Task {
+            do {
+                let resolved = try ref.resolve()
+                if resolved.refreshedBookmark != nil || resolved.refreshedFolderBookmark != nil {
+                    library.storeRefreshedBookmarks(resolved, for: ref.id)
+                }
+                let file = resolved.file
+                let id = ref.id
+                try await Task.detached(priority: .userInitiated) { try DatabaseBackups.restore(id, to: file) }.value
+                ToastCenter.shared.show(String(localized: "Previous version restored"))
+            } catch {
+                failure = Failure(reference: ref, message: error.localizedDescription)
+            }
+        }
+    }
+
+    private func saveCopy(of ref: DatabaseReference) {
+        Task {
+            // Let the question close before the Files screen opens.
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            do {
+                copy = BinaryFileDocument(data: try DatabaseBackups.read(for: ref.id))
+                let day = (DatabaseBackups.date(for: ref.id) ?? Date())
+                    .formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
+                copyName = "\(ref.name) \(day).kdbx"
+                showExporter = true
+            } catch {
+                ToastCenter.shared.show(error.localizedDescription, seconds: 4)
             }
         }
     }

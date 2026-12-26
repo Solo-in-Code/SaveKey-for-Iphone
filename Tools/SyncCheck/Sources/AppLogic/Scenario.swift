@@ -283,6 +283,32 @@ struct Scenario {
         check(FileWriteError.notVerified(restored: true).errorDescription
               == "The file didn’t read back as written, so SaveKey put the previous version back.", "the message says so, as on Android")
 
+        print("Restoring the backup")
+        do {
+            let file = try library.reference(id: ref.id)!.resolve().file
+            func onFile() -> Data? { try? Data(contentsOf: fileURL) }
+            func inBackup() -> Data? { try? DatabaseBackups.read(for: ref.id) }
+            let newer = try KDBX.save(remote, key: key)
+            let older = try KDBX.save(arch, key: key)
+            try replaceFile(fileURL, with: newer, modified: at(2000))
+            try DatabaseBackups.keep(older, for: ref.id)
+            check(DatabaseBackups.date(for: ref.id) != nil && DatabaseBackups.date(for: UUID()) == nil, "SaveKey knows which databases have a backup")
+            try DatabaseBackups.restore(ref.id, to: file)
+            check(onFile() == older && inBackup() == newer, "restoring swaps the file and the backup")
+            try DatabaseBackups.restore(ref.id, to: file)
+            check(onFile() == newer && inBackup() == older, "restoring again switches back")
+            try replaceFile(fileURL, with: Data("damaged".utf8), modified: at(2010))
+            try DatabaseBackups.restore(ref.id, to: file)
+            check(onFile() == older && inBackup() == older, "a damaged file is replaced, and doesn't become the backup")
+            try fm.removeItem(at: fileURL)
+            try DatabaseBackups.restore(ref.id, to: file)
+            check(onFile() == older, "a deleted file is made again")
+            let nowhere = ScopedFile(url: folder.appendingPathComponent("gone/Passwords.kdbx"))
+            check((try? DatabaseBackups.restore(ref.id, to: nowhere)) == nil && inBackup() == older, "a restore that fails keeps the backup")
+            try Data("damaged".utf8).write(to: DatabaseBackups.url(for: ref.id))
+            check((try? DatabaseBackups.restore(ref.id, to: file)) == nil && onFile() == older, "a damaged backup is never restored")
+        }
+
         print("Removing a database")
         let backupURL = DatabaseBackups.url(for: ref.id)
         check(fm.fileExists(atPath: backupURL.path), "the database has a backup")

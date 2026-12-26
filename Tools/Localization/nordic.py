@@ -722,6 +722,21 @@ N("No one-time-password QR code was found in that picture.",
   "Fant ingen QR-kode for engangspassord i det bildet.",
   "Fann ingen QR-kode for eingongspassord i det biletet.")
 
+# strings_l.py
+N("Restore previous version…", "Gjenopprett forrige versjon …", "Gjenopprett førre versjon …")
+N("Restore the previous version?", "Vil du gjenopprette den forrige versjonen?",
+  "Vil du gjenopprette den førre versjonen?")
+N("SaveKey kept this version of “%@” on %@, just before the last save. It replaces the file, and the version that is there now is kept instead, so you can switch back. It opens with the master password it had then.",
+  "SaveKey tok vare på denne versjonen av «%@» %@, rett før siste lagring. Den erstatter filen, og versjonen som er der nå, blir tatt vare på i stedet, så du kan bytte tilbake. Den åpnes med hovedpassordet den hadde da.",
+  "SaveKey tok vare på denne versjonen av «%@» %@, rett før siste lagring. Han erstattar fila, og versjonen som er der no, blir teken vare på i staden, så du kan byte tilbake. Han blir opna med hovudpassordet han hadde då.")
+N("Save a copy…", "Lagre en kopi …", "Lagre ein kopi …")
+N("Previous version restored", "Forrige versjon er gjenopprettet", "Førre versjon er gjenoppretta")
+N("Could not restore the previous version", "Kunne ikke gjenopprette den forrige versjonen",
+  "Kunne ikkje gjenopprette den førre versjonen")
+N("The previous version that SaveKey keeps on this iPhone will be deleted too. To keep it, use “Restore previous version…” first and save a copy.",
+  "Den forrige versjonen som SaveKey har på denne iPhonen, blir også slettet. Hvis du vil beholde den, bruker du først «Gjenopprett forrige versjon …» og lagrer en kopi.",
+  "Den førre versjonen som SaveKey har på denne iPhonen, blir òg sletta. Viss du vil ta vare på han, bruker du først «Gjenopprett førre versjon …» og lagrar ein kopi.")
+
 # Permission questions (InfoPlist.strings)
 NI("NSCameraUsageDescription",
    "SaveKey bruker kameraet til å digitalisere betalingskort og skanne QR-koder for engangspassord. Bildene behandles på denne iPhonen.",
