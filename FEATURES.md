@@ -51,6 +51,7 @@ iPhone repository, and the iPhone column was checked against the iPhone code (13
 | AutoFill | Fill passwords in other apps / browsers | ✅ Password AutoFill (only in `SaveKey.xcodeproj`, for paid Apple accounts) | ✅ Android Autofill, inline suggestions | 🟡 auto-type (KeePass sequences) on Linux (Wayland portal, X11), Windows and macOS, with each entry set for one-page or two-page logins (or its own sequence); browser integration in a later version |
 | Sync | Check the file every few seconds, merge like KeePassXC, read-only shows the latest | ✅ | ✅ | ✅ (every 3 s) |
 | | Keep working when sync tools replace the file ("Follow in folder") | ✅ | ✅ | ✅ files are opened by path, so a replaced file is read from the same place |
+| | Go back to the version before the last save, or save it as a copy (from the list of databases) | ✅ | ❌ | ❌ |
 | | Offer conflict copies (rclone, Syncthing, Dropbox, Nextcloud, iCloud) for merging | ✅ | ✅ also InLines' copies; the merged copy is deleted (no Recently Deleted on Android) | ✅ also InLines' copies; the merged copy is deleted once the merge is saved |
 | | Backup of the previous version before each save | ✅ a private copy per database, not in iCloud or computer backups, deleted with the database; each save is read back, and the previous version is written back if it differs | ✅ a private copy per database; each save is read back, and the copy is written back if it differs | ✅ (owner-only, in SaveKey's folder) |
 | Security | Auto-lock in the background | ✅ | ✅ | ✅ (no SaveKey window active) |
