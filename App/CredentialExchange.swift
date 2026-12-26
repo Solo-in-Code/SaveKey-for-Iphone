@@ -15,9 +15,10 @@ import KeePassCore
 @available(iOS 26.0, *)
 @MainActor
 enum CredentialExchange {
-    /// Whether this build of SaveKey takes part: the full project declares the activity, the free one doesn't.
+    /// Whether this copy of SaveKey takes part: the full project declares the activity, the free one doesn't, and
+    /// it has to be signed with a paid developer account.
     static var isIncluded: Bool {
-        (Bundle.main.object(forInfoDictionaryKey: "NSUserActivityTypes") as? [String])?
+        AppConfig.isSignedForAutoFill && (Bundle.main.object(forInfoDictionaryKey: "NSUserActivityTypes") as? [String])?
             .contains("ASCredentialExchangeActivityType") == true
     }
 
